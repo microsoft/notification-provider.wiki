@@ -33,3 +33,51 @@ Once you have the above details. Please use the link http://aka.ms/directsend to
 
 Note: Generally it take 48 hours to get this onboarded.
 
+## Procuring a mail-box and configuring Send-As permission
+> _The below steps are specific to Microsoft Employees. Customers can take reference from it, and follow their guidelines for procuring mailboxes._
+
+Configure Dedicated Mailbox and Provide Send-As Permission by following the steps below.
+For dedicated mailbox configuration, first we need to setup an e-mail enabled service account.
+Please follow below steps to create a new account:
+* Navigate to Account Management Tool (https://amtweb/)
+* Click on ‘New System Account’
+
+![image](https://user-images.githubusercontent.com/40478560/103337714-30ded780-4aa2-11eb-9392-e31935aca541.png)
+
+* Enter the new system account related details in the account, domain and owners list information sections as per below screen.
+
+![image](https://user-images.githubusercontent.com/40478560/103337736-4522d480-4aa2-11eb-89ea-9217cdb1edaf.png)
+
+* Check the I accept the User Agreement check box and Click on Submit button.
+
+![image](https://user-images.githubusercontent.com/40478560/103337768-579d0e00-4aa2-11eb-9ae6-adb722a9ce49.png)
+
+* A pop-up will appear with Success Message. Click on OK.
+
+![image](https://user-images.githubusercontent.com/40478560/103337783-65eb2a00-4aa2-11eb-9f95-e33e8af92583.png)
+
+* The account creation is completed successfully; you should receive an automated e-mail like as below. 
+
+![image](https://user-images.githubusercontent.com/40478560/103337876-99c64f80-4aa2-11eb-8497-e1dad398fda5.png)
+
+* You need to change the password of created service account. For this, click on ‘Obtain the login and temporary password’ link in the automated e-mail.
+* Once the password is changed, navigate to account management tool (https://amtweb/).
+* Check the checkbox next to the account which is the ‘From’ Address of your application email and select ‘Modify Mailbox Permission’ as below. For example if frombox@microsoft.com is the mail account of your application's from address, and you have created mailbox@microsoft.com now, then modify permissions of "frombox" and give "mailbox" in the userlist.
+
+![image](https://user-images.githubusercontent.com/40478560/103337913-ba8ea500-4aa2-11eb-8a69-fdc3dc7a6313.png)
+
+* You will be navigated to ‘Modify mailbox permissions’ pop-up.
+* ‘GRANT’ the ‘Send-As Rights’ for the new account which was just created.
+
+![image](https://user-images.githubusercontent.com/40478560/103337946-d003cf00-4aa2-11eb-9003-350c747188c1.png)
+
+* Click on Submit button.
+* Below success message should be displayed and click on Close button.
+
+![image](https://user-images.githubusercontent.com/40478560/103337974-e873e980-4aa2-11eb-906b-558518f835b2.png)
+
+* Once the permissions are applied to the newly created system, the below e-mail shall be received by the Account Owner.
+
+![image](https://user-images.githubusercontent.com/40478560/103338001-fe81aa00-4aa2-11eb-835e-45d2aef810ef.png)
+
+> Note: This complete process of account setup and permission of assignments will take up to 24 hours!
