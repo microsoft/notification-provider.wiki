@@ -17,8 +17,20 @@ More details on Direct Send can be found here: https://microsoft.sharepoint.com/
 and here: https://microsoft.sharepoint.com/sites/mywork/SitePages/Email/Sending-Email-at-Microsoft.aspx#direct-send (These links are valid for Microsoft Employees only)
 
 ## Benefits of using Direct Send
-- Allows large number of email notifications to be sent, thereby bypassing the throttling limits through Graph based mechanisms.
-- It doesn't use basic authentication, which might be helpful for some applications.
-- It uses TLS to secure the message traffic.
-- If the application is using an existing SMTP implementation, this method would work with that
-- It uses SPF to secure email traffic.
+* Allows large number of email notifications to be sent, thereby bypassing the throttling limits through Graph based mechanisms.
+* It doesn't use basic authentication, which might be helpful for some applications.
+* It uses TLS to secure the message traffic.
+* If the application is using an existing SMTP implementation, this method would work with that.
+* It uses SPF to secure email traffic.
+* No need to of maintaining multiple mail boxes/Service accounts.
+  * Creation of multiple account, if you want to send more than 10k emails/per day.
+  * Maintaining/Renewing Passwords.
+  * Cleaning up of mail box sent items folder.
+* Better performance when compared to Graph.
+* No Admin Consent is Required for sending emails. (Microsoft Employees only)
+
+## Limitations
+* Subdomain account will be used for _From Address_ for external participants. For eg. service@csp.microsoft.com
+* Save and Send Option is not available (cannot see the emails sent in _Sent Items_ Folder)
+* Static IP Address should be used for sending the emails.
+* Cannot use multiple From Address in an application.
