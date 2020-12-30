@@ -37,4 +37,5 @@
 * [Queue Meeting Notification](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#queue-meeting-notification)
 
 [Cost to Consumer](https://github.com/microsoft/notification-provider/wiki/Cost-to-Customer)
+
 [Direct Send Nuget](https://github.com/microsoft/notification-provider/wiki/Direct-Send-Nuget)
