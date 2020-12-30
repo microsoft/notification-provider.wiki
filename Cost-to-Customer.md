@@ -1,0 +1,2 @@
+The Azure Resources which are chargeable are the Storage Account, App Services (Bundled in an App Service Plan) and Azure Function. Please follow the Azure calculator link below for an estimate of the cost. Please note, the cost would vary based on the scale of the resources and the consumption.
+**https://azure.com/e/eb35ef99fa6243e381809bbc9a911f57**
