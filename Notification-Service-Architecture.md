@@ -1,0 +1,1 @@
+The components in the Notification Service are deployed in the following manner. The resources are indicative of the flow of application data to send the email notifications.
