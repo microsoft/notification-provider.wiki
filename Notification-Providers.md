@@ -1,2 +1,24 @@
-# Notification Service Providers
-Text below it.
+The Notification Service supports multiple providers, such as Graph API and Direct Send. The service is structured with common contracts and interfaces to enable adding additional providers as required.
+
+# Graph API
+Microsoft Graph (MSGraph) is the gateway to data and intelligence. It provides unified programmability model to access tremendous amount of data in Office 365, Windows 10 & Security Internals. Internally MSGraph interacts with O365 to send emails. Graph is a reliant, robust service, with many applications depending on it for a host of functionalities.
+
+More details on Graph API to send emails here: https://docs.microsoft.com/en-us/graph/outlook-mail-concept-overview
+Graph API does support the functionality of batching the email requests and sending the mail notifications together. Further details on this here: https://docs.microsoft.com/en-us/graph/json-batching
+
+## Throttling
+Since Graph is an open platform allowing any application to call the API and take advantage of the features offered, there are some throttling limits in place. Graph has a limitation of sending 10k mails per day using a mailbox to send out the notifications, and a max of 30 emails per minute can be sent out using graph. Post these limits, graph returns 429 Exception with proper message and backoff time in the header, which can be utilized in the retry scenario. More details on it here: https://docs.microsoft.com/en-us/graph/throttling#service-specific-limits
+and https://docs.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#sending-limits
+
+# Direct Send
+Direct Send uses SMTP in the background to send email notifications. It allows to inject notifications in Office365 directly, as if the user is outside the organization. However, the mail notification has to be sent from a subdomain, such as _myservice.microsoft.com_ to enable the necessary security settings to allow sending through this method.
+
+More details on Direct Send can be found here: https://microsoft.sharepoint.com/sites/mywork/SitePages/Email/Exchange-Online-Direct-Send-Overview.aspx
+and here: https://microsoft.sharepoint.com/sites/mywork/SitePages/Email/Sending-Email-at-Microsoft.aspx#direct-send (These links are valid for Microsoft Employees only)
+
+## Benefits of using Direct Send
+- Allows large number of email notifications to be sent, thereby bypassing the throttling limits through Graph based mechanisms.
+- It doesn't use basic authentication, which might be helpful for some applications.
+- It uses TLS to secure the message traffic.
+- If the application is using an existing SMTP implementation, this method would work with that
+- It uses SPF to secure email traffic.
