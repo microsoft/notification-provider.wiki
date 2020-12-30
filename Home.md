@@ -1,6 +1,8 @@
 # Notification Service Overview
 Notification Service is an implementation to send Email Notifications using the Graph APIs/DirectSend, and supports sending more than 10k emails in a day. This service has robust retry mechanisms and logging to ensure proper tracking of email notifications. the service also contains configurable logging and storage options to give the customer choice to prefer between different storage options.
 
+Contributions and suggestions are most welcome! Please open issues using the issue template. Contributions to the repository are encouraged for adding new features/bug fixes and other recommendations.
+
 ## Benefits of using Notification Service
 1. Uses Asynchronous processing of emails
 2. Accepts email in batches
