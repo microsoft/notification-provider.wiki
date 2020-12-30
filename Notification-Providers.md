@@ -7,16 +7,16 @@ More details on Graph API to send emails here: https://docs.microsoft.com/en-us/
 Graph API does support the functionality of batching the email requests and sending the mail notifications together. Further details on this here: https://docs.microsoft.com/en-us/graph/json-batching
 
 ## Benefits of using Graph API
-1. Uses modern authentication and security protocols. 
-2. Uses standard MIME Content.
-3. Can send email on behalf of other.
-4. Most of outlook related features are supported like Attachments/Meeting Invites/Outlook Item etc.
+* Uses modern authentication and security protocols. 
+* Uses standard MIME Content.
+* Can send email on behalf of other.
+* Most of outlook related features are supported like Attachments/Meeting Invites/Outlook Item etc.
 
 ## Limitations
-1. Have throttling limits per batch/No. of requests per minute etc. Please refer to Microsoft Graph throttling guidance [here](https://docs.microsoft.com/en-us/graph/throttling) and the throttling section below.
-2. Maximum number of emails per mailbox/service account in 24 hours in 10k.
-3. Have to configure and maintain more number of mailbox/service accounts, if we want to send more than 10k emails in 24 hours.
-4. Maintenance of service accounts.
+* Have throttling limits per batch/No. of requests per minute etc. Please refer to Microsoft Graph throttling guidance [here](https://docs.microsoft.com/en-us/graph/throttling) and the throttling section below.
+* Maximum number of emails per mailbox/service account in 24 hours in 10k.
+* Have to configure and maintain more number of mailbox/service accounts, if we want to send more than 10k emails in 24 hours.
+* Maintenance of service accounts.
 
 ## Throttling
 Since Graph is an open platform allowing any application to call the API and take advantage of the features offered, there are some throttling limits in place. Graph has a limitation of sending 10k mails per day using a mailbox to send out the notifications, and a max of 30 emails per minute can be sent out using graph. Post these limits, graph returns 429 Exception with proper message and backoff time in the header, which can be utilized in the retry scenario. More details on it here: https://docs.microsoft.com/en-us/graph/throttling#service-specific-limits
