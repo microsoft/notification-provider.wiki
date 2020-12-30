@@ -29,3 +29,4 @@ After the Azure Resources are created from the ARM Template above, please follow
 ![image](https://user-images.githubusercontent.com/40478560/103343347-e36a6680-4ab1-11eb-9eaf-bd7d42eb8557.png)
 
 * Once the release is configured, build and deploy the artifacts.
+> Please follow [Configuration](https://github.com/microsoft/notification-provider/wiki/Configuration) after the above steps have been completed.
