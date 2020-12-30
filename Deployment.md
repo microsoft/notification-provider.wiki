@@ -1,0 +1,31 @@
+## Create the Required Resources
+* Clone/Fork the [Notification Service](https://github.com/microsoft/notification-provider) repository.
+* Clone the ARM Templates from [here](https://github.com/microsoft/notification-provider/tree/main/NotificationService/NotificationService.IaaC) and create a Azure Pipelines or Github Actions release to deploy. Please check a reference release [here](https://microsoftit.visualstudio.com/OneITVSO/_release?definitionId=15101) _(Microsoft Employees only)_
+
+Your Release in Azure Pipelines would look like this
+
+![image](https://user-images.githubusercontent.com/40478560/103342900-afdb0c80-4ab0-11eb-8309-e6471407b9fe.png)
+
+and edit the release definition variables as per your choice. The resources will be prefixed with the value present in AppName variable. For example if the AppName is given as **cspnotificationarmcd**, then following resources will be created:
+```
+cspnotificationarmcd-NotificationHandler
+cspnotificationarmcd-NotificationService
+cspnotificationarmcd-Function
+cspnotificationarmcd-NotificationAppPlan
+cspnotificationarmcd-appInsights
+```
+Apart from the above, one more storage account is created with the name given in StorageName variable.
+The variables are:
+
+![image](https://user-images.githubusercontent.com/40478560/103342967-dd27ba80-4ab0-11eb-87e3-4824d41b0a93.png)
+
+## Deploying Notification Service
+After the Azure Resources are created from the ARM Template above, please follow the below steps to deploy the Notification Service to the resources.
+* Create a Azure DevOps Build/Github Action using the YML Template [here](https://github.com/microsoft/notification-provider/blob/main/NotificationService-CI.yml). Please check this build [here](https://microsoftit.visualstudio.com/OneITVSO/_build?definitionId=30070) for reference. _(Microsoft Employees only)_
+* Create a release to deploy the artifacts created from the build above. Please provide the Service connection to your Azure Subscription. There would be 6 stages of the pipeline as shown below:
+
+![image](https://user-images.githubusercontent.com/40478560/103343321-d77ea480-4ab1-11eb-928e-c98f83923d26.png)
+
+![image](https://user-images.githubusercontent.com/40478560/103343347-e36a6680-4ab1-11eb-9eaf-bd7d42eb8557.png)
+
+* Once the release is configured, build and deploy the artifacts.
