@@ -11,6 +11,8 @@ Contributions and suggestions are most welcome! Please open issues using the iss
 * Already supports Azure Table Storage(recommended) and Cosmos DB as storage for email tracking
 * Uses Application Insights for logging, log level can be configured
 * Have different endpoints for resend/getting history/sending a single email/sending emails in batches etc.
-* Supports Attachments/Templates and more to come.
-* Supports Meeting invites with DirectSend NotificationProvider.
-* Differnt API Endpoints for Template management
+* Different API Endpoints for Template management
+* Supports Below features as of now
+> Templates
+> Attachments
+> Meeting Invites(Only with Direct Send Provider. Graph API is in progress)
