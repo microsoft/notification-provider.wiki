@@ -33,7 +33,6 @@ and here: https://microsoft.sharepoint.com/sites/mywork/SitePages/Email/Sending-
 * It doesn't use basic authentication, which might be helpful for some applications.
 * It uses TLS to secure the message traffic.
 * If the application is using an existing SMTP implementation, this method would work with that.
-* It uses SPF to secure email traffic.
 * No need to of maintaining multiple mail boxes/Service accounts.
   * Creation of multiple account, if you want to send more than 10k emails/per day.
   * Maintaining/Renewing Passwords.
