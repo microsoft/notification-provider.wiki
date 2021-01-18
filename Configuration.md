@@ -65,10 +65,10 @@ The below settings are to be configured for all the three apps, i.e., Notificati
     "TraceLevel": "Information"
   },
   "EnvironmentSetting": {
-    "EnvironmentType": "__EnvironmentType__"
+    "EnvironmentType": "__EnvironmentType__" //Either Pre-prod/PROD
   },
   "KeyVault": {
-    "SecretUri": "__KeyVaultSecretUri__",
+    "SecretUri": "https://<<kv>>.vault.azure.net/",
     "RSAKeyUri": "__RSAKeyUri__"    
   },
   "KeyVaultConfigRefreshDurationSeconds": "120",
@@ -78,23 +78,22 @@ The below settings are to be configured for all the three apps, i.e., Notificati
     "Database": "__CosmosDBDatabase__",
     "Container": "__CosmosDBContainer__"
   },
-  "StorageAccount": {
-    "ConnectionString": "__StorageAccountConnectionString__",
+  "StorageAccount": {    
     "BlobContainerName": "__BlobContainerName__",
     "MailTemplateTableName": "__MailTemplateTableName__"
   },
-  "StorageType": "__StorageType__"
+  "StorageType": "__StorageType__" // Should be StorageAccount or DocumentDB
 ```
 
 The below settings are to be configured for Notification handler and Notification Service
 
 ```yaml
 "BearerTokenAuthentication": {
-    "ValidAudiences": "<Valid client Ids separated by semicolon>",
+    "ValidAudiences": "<Valid client Ids separated by semicolon>", // required to get the calls authenticated
     "Authority": "https://login.microsoftonline.com/microsoft.onmicrosoft.com",
     "Issuer": "https://sts.windows.net/72f988bf-86f1-41af-91ab-2d7cd011db47/"
   },
-  "UserTokenSetting": {
+  "UserTokenSetting": {   // This may not be required if you are not using Graph API as provider
     "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47",
     "ClientId": "<Client Id for which graph permission was provided>"
   },
@@ -110,7 +109,7 @@ The below settings are to be configured for Notification handler and Notificatio
 The below settings are to be configured for Notifications Queue Processor
 ```yaml
 "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47",
-"ClientId": "__ClientID__",
+"ClientId": "__ClientID__", // This is required to communicate with the notification service
 "ClientSecret": "__ClientSecret__",
 "HttpTimeOutInSeconds": "500",
 "NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__"
@@ -119,14 +118,31 @@ The below settings can be copied to the local.settings.json of Notifications Que
 ```yaml
 {
   "Values": {
-    "AzureWebJobsStorage": "__AzureWebJobsStorage__",
+"ApplicationInsights": {
+    "InstrumentationKey": "__InstrumentationKey__",
+    "ComponentId": "_ComponentIdFromServiceTree_",
+    "ComponentName": "__ComponentName__",
+    "Service": "__Service__",
+    "ServiceLine": "__ServiceLine__",
+    "ServiceOffering": "__ServiceOffering__",
+    "TraceLevel": "__TraceLevel__"
+    },
+   "EnvironmentSetting": {
+    "EnvironmentType": "_Environment__PPE_or_PROD"
+    },
+    "StorageType": "__StorageType__", // Should be StorageAccount or DocumentDB
+    "NotificationServiceEndpoint": "https://<__notificationservice__>.azurewebsites.net",
+    "KeyVaultConfigRefreshDurationSeconds": "__RefershDuration__",
+    "KeyVault": {    
+      "SecretUri": "https://<<kv>>.vault.azure.net/"
+    }
+    "AzureWebJobsStorage": "__AzureWebJobsStorage__", 
     "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47",
     "ClientId": "__ClientID__",
     "ClientSecret": "__ClientSecret__",
     "FUNCTIONS_EXTENSION_VERSION": "~3",
     "FUNCTIONS_WORKER_RUNTIME": "dotnet",
     "HttpTimeOutInSeconds": "500",
-    "NotificationServiceEndpoint": "__NotificationServiceEndpointURL__",
     "WEBSITE_NODE_DEFAULT_VERSION": "10.14.1",
     "WEBSITES_ENABLE_APP_SERVICE_STORAGE": "false"
   },
