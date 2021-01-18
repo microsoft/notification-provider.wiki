@@ -169,7 +169,7 @@ The following configurations have to be updated in the App Settings of **Notific
     "DisplayName": "<Service Account Display Name>",
     "SmtpPort": "<SmtpPort>",
     "SmtpServer": "<SmtpServer>",
-    "FromAddress": "<subdomain account_given_while_onboarding. For eg. csp@serice.microsoft.com>"
+    "FromAddress": "<subdomain account_given_while_onboarding. For eg. csp@serice.microsoft.com>",
     "FromAddressDisplayName":"<serviceaccount_given_while_onboarding>"
   }
 ```
