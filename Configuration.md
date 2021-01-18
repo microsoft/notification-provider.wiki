@@ -53,7 +53,7 @@ MSGraphSettingClientCredential: <Client Secret for which send.mail permissions i
 ## Notification Service App Configuration
 The Below settings have to be configured for the Notification Services to be up and running. Refer to the Configuration section of web apps to see the settings or `appsettings.json` of Notification Handler and Notification Service or `functionSettings.json` of Notification Queue Processor if you are referring the code base.
 
-The below settings are to be configured for all the three apps, i.e., Notification Handler, Notification Service and Notification Queue Processor
+The below settings are to be configured for **all the three apps, i.e., Notification Handler, Notification Service and Notification Queue Processor**
 ```yaml
   "ApplicationInsights": {
     "InstrumentationKey": "__InstrumentationKey__",
@@ -106,7 +106,7 @@ The below settings are to be configured for Notification handler and Notificatio
 `"MailSettings": "[{\"ApplicationName\":\"<Your app name>\",\"MailOn\":true,\"SendForReal\":<false if you are using dev or UAT environment and don't want send notifications to actual users & true if you are using prod environment and want to send to actual users>,\"ToOverride\":\"<The to address to which emails can be sent if SendForReal setting is false, would be considered only if SendForReal is false>\"}]"`
 > Please note, the last setting above has to be the same in Notification Handler and Notification Service.
 
-The below settings are to be configured for Notifications Queue Processor
+The below settings are to be **configured for Notifications Queue Processor**
 ```yaml
 "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47",
 "ClientId": "__ClientID__", // This is required to communicate with the notification service
@@ -114,7 +114,7 @@ The below settings are to be configured for Notifications Queue Processor
 "HttpTimeOutInSeconds": "500",
 "NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__"
 ```
-The below settings can be copied to the local.settings.json of Notifications Queue Processor - Azure function for local debugging purposes.
+The below settings can be copied to the local.settings.json of Notifications Queue Processor - Azure function **for local debugging purposes**.
 ```yaml
 {
   "Values": {
