@@ -43,7 +43,7 @@ class Program
     }
 ```
 * Create a new secrets in keyvault with names as `NotificationEncryptionKey` and `NotificationEncryptionIntialVector` with values `keyValuetoPutInKeyVault` and `IVValuetoPutInKeyVault` from above step respectively.
-* Create the below secrets in the Key Vault
+* Also, create the below secrets in the Key Vault
 ```
 StorageAccountConnectionString: <storage account connection string>
 MSGraphSettingClientId : <Client ID for which send.mail permissions is granted>
