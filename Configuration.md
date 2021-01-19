@@ -48,6 +48,8 @@ class Program
 StorageAccountConnectionString: <storage account connection string>
 MSGraphSettingClientId : <Client ID for which send.mail permissions is granted>
 MSGraphSettingClientCredential: <Client Secret for which send.mail permissions is granted>
+CosmosDBURI:<URI of CosmosDB(eg. https://docdb.documents.azure.com:443/). Required, only if you are using Cosmos DB as Storage>
+CosmosDBKey:<Primary Key of CosmosDB. Required, only if you are using Cosmos DB as Storage>
 ```
 
 ## Notification Service App Configuration
@@ -72,9 +74,7 @@ The below settings are to be configured for **all the three apps, i.e., Notifica
     "RSAKeyUri": "__RSAKeyUri__"    
   },
   "KeyVaultConfigRefreshDurationSeconds": "120",
-  "CosmosDB": {
-    "Uri": "__CosmosDBUri__",
-    "Key": "__CosmosDBKey__",
+  "CosmosDB": {    
     "Database": "__CosmosDBDatabase__",
     "Container": "__CosmosDBContainer__"
   },
