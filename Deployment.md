@@ -14,7 +14,7 @@ cspnotificationarmcd-Function
 cspnotificationarmcd-NotificationAppPlan
 cspnotificationarmcd-appInsights
 ```
-Apart from the above, one more storage account is created with the name given in StorageName variable.
+Apart from the above, one more storage account is created with the name given in StorageName variable. Please note that the storagename should be unique and has 3-24 characters.
 The variables are:
 
 ![image](https://user-images.githubusercontent.com/40478560/103342967-dd27ba80-4ab0-11eb-87e3-4824d41b0a93.png)
