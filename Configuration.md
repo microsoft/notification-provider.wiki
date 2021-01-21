@@ -1,13 +1,12 @@
 > Please follow this after the steps in the [Deployment Wiki](https://github.com/microsoft/notification-provider/wiki/Deployment) have been completed.
 
 ## Identity and Key Vault settings
-* Enable Identity for all 3 App Services(Notification Handler, Function and Notification Service)
+* Enable System Assigned Identity for all 3 App Services(Notification Handler, Function and Notification Service)
 * Key Vault is not included as part of the ARM Template deployment. Please utilize any existing Key Vault, or create a new one.
-* In the Key Vault, add the App registration in the Access Policy for all 3 Applications for Get and List for secrets.
+* In the Key Vault, add the App registration in the Access Policy for all 3 Applications for Get and List for secrets and also wrap and unwrap for keys. Refer below snips: 
 
 ![image](https://user-images.githubusercontent.com/40478560/103343973-4ad4e600-4ab3-11eb-93f4-6b6ff1caf5af.png)
 
-Also Wrap and Unwrap for keys:
 
 ![image](https://user-images.githubusercontent.com/40478560/103344067-8bccfa80-4ab3-11eb-8863-129d5a2eabf7.png)
 
