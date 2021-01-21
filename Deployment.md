@@ -1,6 +1,6 @@
 ## Create the Required Resources
 * Clone/Fork the [Notification Service](https://github.com/microsoft/notification-provider) repository.
-* Clone the ARM Templates from [here](https://github.com/microsoft/notification-provider/tree/main/NotificationService/NotificationService.IaaC) and create a Azure Pipelines or Github Actions release to deploy. Please check a reference release [here](https://microsoftit.visualstudio.com/OneITVSO/_release?definitionId=15101) _(Microsoft Employees only)_ or you could Export that release and create a new release by importing it and editing the release definition as per your choice.
+* Clone the ARM Templates from [here](https://github.com/microsoft/notification-provider/tree/main/NotificationService/NotificationService.IaaC) and create a Azure Pipelines or Github Actions release to deploy. Please check a reference release [here](https://microsoftit.visualstudio.com/OneITVSO/_release?definitionId=15101) _(Microsoft Employees only)_ or you could _Export_ that release pipeline and create a new release pipeline by selecting _Import release pipeline_ and editing the release definition as per your choice.
 
 Your Release in Azure Pipelines would look like this
 
