@@ -101,7 +101,7 @@ The below settings are to be configured for Notification handler and Notificatio
     "TransientRetryCount": "__TransientRetryCount__"
   },
 "NotificationProviderType": "<DirectSend or Graph depending on your provider type.>",
-"AllowedMaxResendDurationInDays": "<Maximum DateTime range allowed for resend using resend with DateTime Range>"
+"AllowedMaxResendDurationInDays": "<Maximum DateTime range allowed for resend using resend api with DateTime Range>"
 "MailSettings": "[{\"ApplicationName\":\"<Your app name>\",\"MailOn\":true,\"SendForReal\":<false if you are using dev or UAT environment and don't want send notifications to actual users & true if you are using prod environment and want to send to actual users>,\"ToOverride\":\"<The to address to which emails can be sent if SendForReal setting is false, would be considered only if SendForReal is false>\"}]"
 ```
 > Please note, the last setting above has to be the same in Notification Handler and Notification Service.
