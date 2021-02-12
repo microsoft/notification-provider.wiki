@@ -157,7 +157,6 @@ Save below settings to any json file and edit them and import to the azure app c
 ```
 
 ## Direct Send Configuration Settings
-### Required Application Settings for Notification Service:
 #### Required Secrets in Key-Vault
 Head on to your key-vault created for your applications.
 
