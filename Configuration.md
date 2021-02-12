@@ -1,7 +1,6 @@
 > Please follow this after the steps in the [Deployment Wiki](https://github.com/microsoft/notification-provider/wiki/Deployment) have been completed.
 
-## Identity and Key Vault settings
-* Enable System Assigned Identity for all 3 App Services(Notification Handler, Function and Notification Service)
+## Key Vault settings
 * Key Vault is not included as part of the ARM Template deployment. Please utilize any existing Key Vault, or create a new one.
 * In the Key Vault, add the App registration in the Access Policy for all 3 Applications for Get and List for secrets and also wrap and unwrap for keys. Refer below snips: 
 
@@ -42,9 +41,10 @@ class Program
     }
 ```
 * Create a new secrets in keyvault with names as `NotificationEncryptionKey` and `NotificationEncryptionIntialVector` with values `keyValuetoPutInKeyVault` and `IVValuetoPutInKeyVault` from above step respectively.
-* Also, create the below secrets in the Key Vault
+* Also, create the below secrets in the Key Vault. A new Azure App Configuration is created as part of the deployment which would be used to store all the configuration settings. Please provide that connection string in secret `AzureAppConfigConnectionstring` as mentioned below.
 ```
-StorageAccountConnectionString: <storage account connection string>
+AzureAppConfigConnectionstring: <Azure app configuration connection string>
+StorageAccountConnectionString: <Storage account connection string>
 MSGraphSettingClientId : <Client ID for which send.mail permissions is granted>
 MSGraphSettingClientCredential: <Client Secret for which send.mail permissions is granted>
 CosmosDBURI:<URI of CosmosDB(eg. https://docdb.documents.azure.com:443/). Required, only if you are using Cosmos DB as Storage>
@@ -157,6 +157,19 @@ The below settings can be copied to the local.settings.json of Notifications Que
 
 ## Direct Send Configuration Settings
 ### Required Application Settings for Notification Service:
+#### Required Secrets in Key-Vault
+Head on to your key-vault created for your applications.
+
+Add secret Name **ApplicationAccounts** with Value in below format:
+```yaml
+[
+  {
+    "ApplicationName": {your application name},
+    "ValidAppIds": {semi-colon separated client-ids which can be used for authentication}
+  }
+]
+```
+
 In **Azure App Service Configuration**, add below 
 
 ```
