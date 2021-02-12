@@ -137,7 +137,8 @@ Save below settings to any json file and edit them and import to the azure app c
 {
     "ClientId": "Client Id which is required to communicate with the notification service",
     "HttpTimeOutInSeconds": "500",
-    "NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__"
+    "NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__",
+    "AzureFunctionsJobHost__extensions__queues__batchSize": "16"
 }
 ```
 The below settings are to be **configured for Notification Service**
@@ -169,10 +170,6 @@ Add secret Name **ApplicationAccounts** with Value in below format:
   }
 ]
 ```
-
-### Required Application Settings for NotificationsQueueProcessor
-The following configurations have to be updated in the App Settings of **NotificationsQueueProcessor**. This enabled faster processing of email notifications
-`AzureFunctionsJobHost__extensions__queues__batchSize   - 16`
 
 ## Graph API configuration Settings
 ### Required Secrets in Key-Vault
@@ -214,39 +211,3 @@ Add secret Name **ApplicationAccounts** with Value in below format:
         "IsEnabled": true    
     }
 ```
-
-### Required Application Settings in Notification Handler and Notification Service
-The following configurations have to be updated in the Azure App Service Configuration for both **Notification Handler and Notification Service**
-```
-NotificationProviderType         - Graph
-MSGraphSetting:Authority         - https://login.windows.net/{0}
-MSGraphSetting:ClientCredential  - <ClientSecret of AAD app for which graph mail.send has been consented>
-MSGraphSetting:ClientId          - <ClientId of AAD app for which graph mail.send has been consented>
-MSGraphSetting:GraphResourceId   - https://graph.microsoft.com
-MSGraphSetting:GraphAPIVersion   - v1.0
-MSGraphSetting:SendMailUrl       - me/sendMail
-MSGraphSetting:TenantId          - 72f988bf-86f1-41af-91ab-2d7cd011db47
-MSGraphSetting:UserAssertionType - urn:ietf:params:oauth:grant-type:jwt-bearer
-MSGraphSetting:EnableBatching    - true
-MSGraphSetting:BatchRequestUrl   - $batch
-MSGraphSetting:BatchRequestLimit - 4
-```
-For local debugging, give the below settings in **appsettings.json**
-```yaml
-"NotificationProviderType": "Graph"
-
-  "MSGraphSetting": {
-    "Authority": "https://login.windows.net/{0}",
-    "ClientCredential": "<ClientSecret of AAD app for which graph mail.send has been consented>",
-    "ClientId": "<ClientId of AAD app for which graph mail.send has been consented>",
-    "GraphResourceId": "https://graph.microsoft.com",
-    "GraphAPIVersion": "v1.0",
-    "SendMailUrl": "me/sendMail",
-    "TenantId": "72f988bf-86f1-41af-91ab-2d7cd011db47",
-    "UserAssertionType": "urn:ietf:params:oauth:grant-type:jwt-bearer",
-    "EnableBatching": "true",
-    "BatchRequestUrl": "$batch",
-    "BatchRequestLimit": "4"
-  }
-```
->**Note:** If _EnableBatching_ is configured as false, notifications are sent individually and If it is set as true, the value present in _BatchRequestLimit_ setting would be used to send those many notifications in a single batch request to the graph API. The **maximum** value of _BatchRequestLimit_ is 4 and it is recommended to set this to 4 for better performance.
