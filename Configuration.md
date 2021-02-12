@@ -52,106 +52,106 @@ CosmosDBKey:<Primary Key of CosmosDB. Required, only if you are using Cosmos DB 
 ```
 
 ## Notification Service App Configuration
-The Below settings have to be configured for the Notification Services to be up and running. Refer to the Configuration section of web apps to see the settings or `appsettings.json` of Notification Handler and Notification Service or `functionSettings.json` of Notification Queue Processor if you are referring the code base.
-
-The below settings are to be configured for **all the three apps, i.e., Notification Handler, Notification Service and Notification Queue Processor**
-```yaml
-  "ApplicationInsights": {
-    "InstrumentationKey": "__InstrumentationKey__",
-    "ComponentId": "__ComponentId__",
-    "ComponentName": "__ComponentName__",
-    "Service": "__Service__",
-    "ServiceLine": "__ServiceLine__",
-    "ServiceOffering": "__ServiceOffering__",
-    "TraceLevel": "Information"
-  },
-  "EnvironmentSetting": {
-    "EnvironmentType": "__EnvironmentType__" //Either Pre-prod/PROD
-  },
-  "KeyVault": {
-    "SecretUri": "https://<<kv>>.vault.azure.net/",
-    "RSAKeyUri": "__RSAKeyUri__"    
-  },
-  "KeyVaultConfigRefreshDurationSeconds": "120",
-  "CosmosDB": {    
-    "Database": "__CosmosDBDatabase__",
-    "Container": "__CosmosDBContainer__"
-  },
-  "StorageAccount": {    
-    "BlobContainerName": "__BlobContainerName__",
-    "MailTemplateTableName": "__MailTemplateTableName__"
-  },
-  "StorageType": "__StorageType__" // Should be StorageAccount or DocumentDB
-```
-
-The below settings are to be configured for Notification handler and Notification Service
+The Below settings have to be configured for the Notification Services to be up and running. Copy below settings to any json file and edit settings as per your choice. 
 
 ```yaml
-"BearerTokenAuthentication": {
-    "ValidAudiences": "<Valid client Ids separated by semicolon>", // required to get the calls authenticated
-    "Authority": "https://login.microsoftonline.com/microsoft.onmicrosoft.com",
-    "Issuer": "https://sts.windows.net/72f988bf-86f1-41af-91ab-2d7cd011db47/"
-  },
-  "UserTokenSetting": {   // This may not be required if you are not using Graph API as provider
-    "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47",
-    "ClientId": "<Client Id for which graph permission was provided>"
-  },
-  "RetrySetting": {
-    "MaxRetries": "__MaxRetries__",
-    "TransientRetryCount": "__TransientRetryCount__"
-  },
-"NotificationProviderType": "<DirectSend or Graph depending on your provider type.>",
-"AllowedMaxResendDurationInDays": "<Maximum DateTime range allowed for resend using resend api with DateTime Range>"
-"MailSettings": "[{\"ApplicationName\":\"<Your app name>\",\"MailOn\":true,\"SendForReal\":<false if you are using dev or UAT environment and don't want send notifications to actual users & true if you are using prod environment and want to send to actual users>,\"ToOverride\":\"<The to address to which emails can be sent if SendForReal setting is false, would be considered only if SendForReal is false>\"}]"
+{
+    "AppConfig": {
+        "ForceRefresh": "refresh"
+    },
+    "ApplicationInsights": {
+        "InstrumentationKey": "__InstrumentationKey__",
+        "ComponentId": "__ComponentId__",
+        "ComponentName": "__ComponentName__",
+        "Service": "__Service__",
+        "ServiceLine": "__ServiceLine__",
+        "ServiceOffering": "__ServiceOffering__",
+        "TraceLevel": "Information"
+    },
+    "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/v2.0",
+    "BearerTokenAuthentication": {
+        "Issuer": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/v2.0",
+        "ValidAudiences": "<Valid client Ids separated by semicolon - required to get the calls authenticated>"
+    },
+    "CosmosDB": {
+        "Container": "__CosmosDBContainer__",
+        "Database": "__CosmosDBDatabase__"
+    },
+    "EnvironmentSetting": {
+        "EnvironmentType": "__EnvironmentType__"
+    },
+    "KeyVault": {
+        "RSAKeyUri": "__RSAKeyUri__"
+    },
+    "MSGraphSetting": {
+        "Authority": "https://login.windows.net/{0}",
+        "BatchRequestLimit": "4",
+        "BatchRequestUrl": "$batch",
+        "ClientId": "<ClientId of AAD app for which graph mail.send has been consented>",
+        "EnableBatching": "true",
+        "GraphAPIVersion": "v1.0",
+        "GraphResourceId": "https://graph.microsoft.com",
+        "SendMailUrl": "me/sendMail",
+        "TenantId": "72f988bf-86f1-41af-91ab-2d7cd011db47",
+        "UserAssertionType": "urn:ietf:params:oauth:grant-type:jwt-bearer"
+    },
+    "NotificationProviderType": "<DirectSend or Graph depending on your provider type>",
+    "RetrySetting": {
+        "MaxRetries": "__MaxRetries__",
+        "TransientRetryCount": "__TransientRetryCount__"
+    },
+    "StorageAccount": {
+        "BlobContainerName": "__BlobContainerName__",
+        "MailTemplateTableName": "__MailTemplateTableName__"
+    },
+    "StorageType": "<StorageType is either StorageAccount or DocumentDB>",
+    "UserTokenSetting": {
+        "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/oauth2/token",
+        "ClientId": "<ClientId of AAD app for which graph mail.send has been consented>"
+    }
+}
 ```
-> Please note, the last setting above has to be the same in Notification Handler and Notification Service.
 
-The below settings are to be **configured for Notification Handler**
+From Azure portal, navigate to Azure App Configuration that has been created in deployment step. 
+From left pane select Operations -> Import/export and Enable Import. select below settings from drop down list  
+```yaml
+Source Service - Configuration File
+For language - Other
+File type - Json
+Source file - <upload the json file that has been edited in above step>
+Separator - : (colon)
+Prefix - <leave it empty>
+Label - Common
+```
+select apply button 
+> Please note, The Label should be Common for all of the above settings.
+
+The below settings are to be **configured for Notification Handler** use label **Handler** while saving below settings in the Azure App Configuration. Either manually add the setting by navigating to Configuration Explorer -> Create -> Key Value. Key is AllowedMaxResendDurationInDays and value is duration as per your choice, Label is Handler or save to any json file and follow the procedure of importing the file explained in above section. make sure that you provide label as Handler.
 ```yaml
 "AllowedMaxResendDurationInDays": "__AllowedMaxResendDurationInDays__"
 ```
 
-The below settings are to be **configured for Notifications Queue Processor**
-```yaml
-"Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47",
-"ClientId": "__ClientID__", // This is required to communicate with the notification service
-"ClientSecret": "__ClientSecret__",
-"HttpTimeOutInSeconds": "500",
-"NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__"
-```
-The below settings can be copied to the local.settings.json of Notifications Queue Processor - Azure function **for local debugging purposes**.
+The below settings are to be **configured for Notification Queue Processor**
+Save below settings to any json file and edit them and import to the azure app configuration with label **QueueProcessor** as per the procedure mentioned above.
 ```yaml
 {
-  "Values": {
-"ApplicationInsights": {
-    "InstrumentationKey": "__InstrumentationKey__",
-    "ComponentId": "_ComponentIdFromServiceTree_",
-    "ComponentName": "__ComponentName__",
-    "Service": "__Service__",
-    "ServiceLine": "__ServiceLine__",
-    "ServiceOffering": "__ServiceOffering__",
-    "TraceLevel": "__TraceLevel__"
-    },
-   "EnvironmentSetting": {
-    "EnvironmentType": "_Environment__PPE_or_PROD"
-    },
-    "StorageType": "__StorageType__", // Should be StorageAccount or DocumentDB
-    "NotificationServiceEndpoint": "https://<__notificationservice__>.azurewebsites.net",
-    "KeyVaultConfigRefreshDurationSeconds": "__RefershDuration__",
-    "KeyVault": {    
-      "SecretUri": "https://<<kv>>.vault.azure.net/"
-    }
-    "AzureWebJobsStorage": "__AzureWebJobsStorage__", 
-    "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47",
-    "ClientId": "__ClientID__",
-    "ClientSecret": "__ClientSecret__",
-    "FUNCTIONS_EXTENSION_VERSION": "~3",
-    "FUNCTIONS_WORKER_RUNTIME": "dotnet",
+    "ClientId": "Client Id which is required to communicate with the notification service",
     "HttpTimeOutInSeconds": "500",
-    "WEBSITE_NODE_DEFAULT_VERSION": "10.14.1",
-    "WEBSITES_ENABLE_APP_SERVICE_STORAGE": "false"
-  },
-  "IsEncrypted": false
+    "NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__"
+}
+```
+The below settings are to be **configured for Notification Service**
+Save below settings to any json file and edit them and import to the azure app configuration with label **Service** as per the procedure mentioned above.
+```yaml
+{
+    "DirectSendSetting": {
+        "DisplayName": "__DirectSendSettingDisplayName__",
+        "FromAddress": "__DirectSendSettingFromAddress__",
+        "FromAddressDisplayName": "__DirectSendSettingFromAddressDisplayName__",
+        "SmtpPort": "25",
+        "SmtpServer": "__DirectSendSettingSmtpServer__"
+    },
+    "MailSettings": "[{\"ApplicationName\":\"<Your app name>\",\"MailOn\":true,\"SendForReal\":<false if you are using dev or UAT environment and don't want send notifications to actual users & true if you are using prod environment and want to send to actual users>,\"ToOverride\":\"<The to address to which emails can be sent if SendForReal setting is false, would be considered only if SendForReal is false>\"}]"
 }
 ```
 
@@ -169,31 +169,6 @@ Add secret Name **ApplicationAccounts** with Value in below format:
   }
 ]
 ```
-
-In **Azure App Service Configuration**, add below 
-
-```
-NotificationProviderType                 - DirectSend
-DirectSendSetting:DisplayName            - <Service Account Display Name>
-DirectSendSetting:SmtpPort               - 25
-DirectSendSetting:SmtpServer             - _<SmtpServer_provided_by_directSendTeam_after_successful_onboarding>_
-DirectSendSetting:FromAddressDisplayName - <serviceaccount_given_while_onboarding>
-DirectSendSetting:FromAddress            - <subdomain account_given_while_onboarding. For eg. csp@serice.microsoft.com>
-```
-The following configurations have to be updated in the App Settings of **Notification Service**, if you want to run the service **locally**.
-```yaml
-"NotificationProviderType": "DirectSend"
-"DirectSendSetting": {
-    "DisplayName": "<Service Account Display Name>",
-    "SmtpPort": "<SmtpPort>",
-    "SmtpServer": "<SmtpServer>",
-    "FromAddress": "<subdomain account_given_while_onboarding. For eg. csp@serice.microsoft.com>",
-    "FromAddressDisplayName":"<serviceaccount_given_while_onboarding>"
-  }
-```
-### Required Application Settings for Notification Handler
-The following configurations have to be updated in the App Settings of **Notification Handler**
-`NotificationProviderType - DirectSend`
 
 ### Required Application Settings for NotificationsQueueProcessor
 The following configurations have to be updated in the App Settings of **NotificationsQueueProcessor**. This enabled faster processing of email notifications
