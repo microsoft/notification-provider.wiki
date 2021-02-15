@@ -156,7 +156,7 @@ Save below settings to any json file and edit them and import to the azure app c
     "MailSettings": "[{\"ApplicationName\":\"<Your app name>\",\"MailOn\":true,\"SendForReal\":<false if you are using dev or UAT environment and don't want send notifications to actual users & true if you are using prod environment and want to send to actual users>,\"ToOverride\":\"<The to address to which emails can be sent if SendForReal setting is false, would be considered only if SendForReal is false>\"}]"
 }
 ```
-<Note: _ApplicationName_ from above MailSettings has to configured in the _ApplicationName_ of **ApplicationAccounts** secrets that going to be stored in the keyvault as per below Direct Send or Graph Settings and remember to use this _ApplicationName_ only when consuming the Rest end points.
+> Note: _ApplicationName_ from above MailSettings has to configured in the _ApplicationName_ of **ApplicationAccounts** secrets that going to be stored in the keyvault as per below Direct Send or Graph Settings and remember to use this _ApplicationName_ when consuming the Rest end points.
 
 ## Direct Send Configuration Settings
 #### Required Secrets in Key-Vault
