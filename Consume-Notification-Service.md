@@ -12,6 +12,9 @@ Request Body :
     grant_type:client_credentials
     resource:_<same as client-id>_
 ```
+Note: Check for the **accessTokenAcceptedVersion** in the app registration -> manifest of your AAD app if its version 2 or not. It looks like below, change it to version 2 to generate tokens using version2 end points.
+> "accessTokenAcceptedVersion": 2
+
 ## Queue Emails
 ```
 Action      : POST
