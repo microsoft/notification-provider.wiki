@@ -17,7 +17,7 @@ cspnotificationarmcd-appInsights
 Apart from the above, one storage account and one azure app configuration will be created with the name given in variable section for StorageName and ConfigStoreName respectively. Please note that the storagename should be unique and has 3-24 characters.
 The variables are:
 
-![image](https://user-images.githubusercontent.com/40478560/103342967-dd27ba80-4ab0-11eb-87e3-4824d41b0a93.png)
+![image](https://user-images.githubusercontent.com/40478560/107917065-5742ce80-6f8d-11eb-9e8c-c052eed0f517.png)
 
 ## Deploying Notification Service
 After the Azure Resources are created from the ARM Template above, please follow the below steps to deploy the Notification Service to the resources.
