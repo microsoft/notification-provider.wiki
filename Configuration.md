@@ -125,6 +125,7 @@ Prefix - <leave it empty>
 Label - Common
 ```
 > Please note, The Label should be Common for all of the above settings.
+
 and select apply button 
 
 The below settings are to be **configured for Notification Handler** use label **Handler** while saving below settings in the Azure App Configuration. Either manually add the setting by navigating to Configuration Explorer -> Create -> Key Value by providing Key as AllowedMaxResendDurationInDays, value as any duration as per your choice and Label as Handler or save to any json file and follow the procedure of importing the file explained in above section. make sure that you provide label as Handler.
