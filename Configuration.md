@@ -49,6 +49,7 @@ MSGraphSettingClientId : <Client ID for which send.mail permissions is granted>
 MSGraphSettingClientCredential: <Client Secret for which send.mail permissions is granted>
 CosmosDBURI:<URI of CosmosDB(eg. https://docdb.documents.azure.com:443/). Required, only if you are using Cosmos DB as Storage>
 CosmosDBKey:<Primary Key of CosmosDB. Required, only if you are using Cosmos DB as Storage>
+ClientSecret:<The Client Secret of AAD appId, which is going to be given as ClientId in below QueueProcessor settings >
 ```
 
 ## Notification Service App Configuration
@@ -135,7 +136,7 @@ The below settings are to be **configured for Notification Queue Processor**
 Save below settings to any json file and edit them and import to the azure app configuration with label **QueueProcessor** as per the procedure mentioned above.
 ```yaml
 {
-    "ClientId": "Client Id which is required to communicate with the notification service",
+    "ClientId": "<Client Id which is required to communicate with the notification service whose secret was given as ClientSecret in above keyvault settings>",
     "HttpTimeOutInSeconds": "500",
     "NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__",
     "AzureFunctionsJobHost__extensions__queues__batchSize": "16"
@@ -155,6 +156,7 @@ Save below settings to any json file and edit them and import to the azure app c
     "MailSettings": "[{\"ApplicationName\":\"<Your app name>\",\"MailOn\":true,\"SendForReal\":<false if you are using dev or UAT environment and don't want send notifications to actual users & true if you are using prod environment and want to send to actual users>,\"ToOverride\":\"<The to address to which emails can be sent if SendForReal setting is false, would be considered only if SendForReal is false>\"}]"
 }
 ```
+<Note: _ApplicationName_ from above MailSettings has to configured in the _ApplicationName_ of **ApplicationAccounts** secrets that going to be stored in the keyvault as per below Direct Send or Graph Settings and remember to use this _ApplicationName_ only when consuming the Rest end points.
 
 ## Direct Send Configuration Settings
 #### Required Secrets in Key-Vault
@@ -199,7 +201,7 @@ Add secret Name **ApplicationAccounts** with Value in below format:
 ]
 ```
 
-[Procuring mail-box with Send-As permission](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers#procuring-a-mail-box-and-configuring-send-as-permission) explains how to create a new mail box and grant the send-as permission. If for example, a new mailbox  mailbox@microsoft.com has been created and its address has to be overriden with your application's from address which is frombox@microsoft.com, please configure like below.
+[Procuring mail-box with Send-As permission](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers#procuring-a-mail-box-and-configuring-send-as-permission) explains how to create a new mail box and grant the send-as permission. If for example, a new mailbox  mailbox@microsoft.com has been created and its address has to be overridden with your application's from address which is frombox@microsoft.com, please configure like below.
 ```yaml
 "fromoverride": "frombox@microsoft.com",
 "Accounts": [
