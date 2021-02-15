@@ -124,8 +124,8 @@ Separator - : (colon)
 Prefix - <leave it empty>
 Label - Common
 ```
-and select apply button 
 > Please note, The Label should be Common for all of the above settings.
+and select apply button 
 
 The below settings are to be **configured for Notification Handler** use label **Handler** while saving below settings in the Azure App Configuration. Either manually add the setting by navigating to Configuration Explorer -> Create -> Key Value by providing Key as AllowedMaxResendDurationInDays, value as any duration as per your choice and Label as Handler or save to any json file and follow the procedure of importing the file explained in above section. make sure that you provide label as Handler.
 ```yaml
@@ -182,7 +182,7 @@ Add secret Name **ApplicationAccounts** with Value in below format:
   {
     "ApplicationName": {your application name},
     "ValidAppIds": {semi-colon separated client-id which has graph mail.send permission},
-    "FromOverride": {service account user name which has "Send-As" permission which will appear in From when email will be sent},
+    "FromOverride": {service account user name which has "Send-As" permission which will appear in From field when email will be sent and this field is optional},
     "Accounts": [
       {
         "AccountName": "SA1",
@@ -200,7 +200,6 @@ Add secret Name **ApplicationAccounts** with Value in below format:
   }
 ]
 ```
-
 [Procuring mail-box with Send-As permission](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers#procuring-a-mail-box-and-configuring-send-as-permission) explains how to create a new mail box and grant the send-as permission. If for example, a new mailbox  mailbox@microsoft.com has been created and its address has to be overridden with your application's from address which is frombox@microsoft.com, please configure like below.
 ```yaml
 "fromoverride": "frombox@microsoft.com",
