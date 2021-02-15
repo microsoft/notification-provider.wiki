@@ -1,1 +1,4 @@
-## Troubleshoot Guide
+ ## Troubleshoot Guide
+1. Verify if App services are up and running by navigating to https://<app-name>-notificationhandler.azurewebsites.net/swagger, https://<app-name>-notificationservice.azurewebsites.net/swagger and https://<app-name>-notificationfunction.azurewebsites.net. If not navigate to app insights exceptions,  whose instrumentation key has been provided in azure app configuration with the key ApplicationInsights:InstrumentationKey.
+2. Verify keyvalt->access policies for any keyvault related permissions. The notification services should have get, wrap, unwrap key permissions and get, list of secret permissions.
+3. The Application Name should be same across all these places. ApplicationName in ApplicationAccounts secret of keyvault, ApplicationName in MailSettings and ApplicationName in REST end points like https://<app-name>-notificationhandler.azurewebsites.net/v1/email/queue/{ApplicationName} should be same.
