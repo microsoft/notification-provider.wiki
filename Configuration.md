@@ -2,7 +2,7 @@
 
 ## Key Vault settings
 * Key Vault is not included as part of the ARM Template deployment. Please utilize any existing Key Vault, or create a new one.
-* In the Key Vault, add the App registration in the Access Policy for all 3 Applications for Get and List for secrets and also wrap and unwrap for keys. Refer below snips: 
+* In the Key Vault, add the App registration in the Access Policy for all 3 Applications for Get and List for secrets and also  Get, wrap and unwrap for keys. Refer below snips: 
 
 ![image](https://user-images.githubusercontent.com/40478560/103343973-4ad4e600-4ab3-11eb-93f4-6b6ff1caf5af.png)
 
