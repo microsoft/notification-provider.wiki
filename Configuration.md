@@ -69,7 +69,7 @@ The Below settings have to be configured for the Notification Services to be up 
         "ServiceOffering": "__ServiceOffering__",
         "TraceLevel": "Information"
     },
-    "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/v2.0",
+    "Authority": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47",
     "BearerTokenAuthentication": {
         "Issuer": "https://login.microsoftonline.com/72f988bf-86f1-41af-91ab-2d7cd011db47/v2.0",
         "ValidAudiences": "<Valid client Ids separated by semicolon - required to get the calls authenticated>"
