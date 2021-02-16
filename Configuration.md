@@ -181,7 +181,7 @@ Add secret Name **ApplicationAccounts** with Value in below format:
 [
   {
     "ApplicationName": {your application name},
-    "ValidAppIds": {semi-colon separated client-id which has graph mail.send permission},
+    "ValidAppIds": {semi-colon separated client-ids among which one app id should be the one that has got graph mail.send permission},
     "FromOverride": {service account user name which has "Send-As" permission which will appear in From field when email will be sent and this field is optional},
     "Accounts": [
       {
