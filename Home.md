@@ -16,4 +16,4 @@ Contributions and suggestions are most welcome! Please open issues using the iss
 1. Sending email using Templates
 1. Sending single/multiple Attachments
 1. Meeting Invites(Only with Direct Send Provider. Graph API is in progress)
-1. Scheduling an email(Currently supported by GraphAPI Only. Direct Send Provider is in progress)
+1. Scheduling an email(Currently supported by GraphAPI Only. Direct Send Provider is in progress) 
