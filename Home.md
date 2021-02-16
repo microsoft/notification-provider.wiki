@@ -12,7 +12,7 @@ Contributions and suggestions are most welcome! Please open issues using the iss
 * Uses Application Insights for logging, log level can be configured
 * Have different endpoints for resend/getting history/sending a single email/sending emails in batches etc.
 * Different API Endpoints for Template management
-* Supports Below features
+* Supports Below features 
 1. Sending email using Templates
 1. Sending single/multiple Attachments
 1. Meeting Invites(Only with Direct Send Provider. Graph API is in progress)
