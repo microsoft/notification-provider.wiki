@@ -5,9 +5,7 @@
 * In the Key Vault, add the App registration in the Access Policy for all 3 Applications for Get and List for secrets and also  Get, wrap and unwrap for keys. Refer below snips: 
 
 ![image](https://user-images.githubusercontent.com/40478560/103343973-4ad4e600-4ab3-11eb-93f4-6b6ff1caf5af.png)
-
-![image](https://user-images.githubusercontent.com/58549594/108053840-f04c1500-7073-11eb-88e1-74f0956d62bd.png)
-
+![image](https://user-images.githubusercontent.com/58549594/108054355-8da74900-7074-11eb-9ec9-38637c181574.png)
 
 ## Encryption Settings
 * Make sure the user running the program has the above access provisioned in the key vault for their identity.
