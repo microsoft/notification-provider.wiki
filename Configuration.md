@@ -5,7 +5,9 @@
 * In the Key Vault, add the App registration in the Access Policy for all 3 Applications for Get and List for secrets and also  Get, wrap and unwrap for keys. Refer below snips: 
 
 ![image](https://user-images.githubusercontent.com/40478560/103343973-4ad4e600-4ab3-11eb-93f4-6b6ff1caf5af.png)
-![image](https://user-images.githubusercontent.com/58549594/108054355-8da74900-7074-11eb-9ec9-38637c181574.png)
+
+![image](https://user-images.githubusercontent.com/58549594/108055084-7e74cb00-7075-11eb-9663-268967f98b02.png)
+
 
 ## Encryption Settings
 * Make sure the user running the program has the above access provisioned in the key vault for their identity.
@@ -14,7 +16,6 @@
 ![image](https://user-images.githubusercontent.com/40478560/103344232-0269f800-4ab4-11eb-9f29-de5bff8c8b90.png)
 
 * Once the key is created, copy the Key URL and replace it in the code below.
-
 ![image](https://user-images.githubusercontent.com/40478560/103344293-2fb6a600-4ab4-11eb-8f53-6edccc916a09.png)
 
 ```C#
