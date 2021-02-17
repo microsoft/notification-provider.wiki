@@ -66,6 +66,8 @@ Request Body:
   "startDate": "DateTime",
   "endDate": "DateTime"
 }
+
+**Note** The Days between startDate and endDate must not exceed the maximum allowed duration(in days) configured by key 'AllowedMaxResendDurationInDays' in Notification Handler service.
 ```
 ## Upload Template
 ```
