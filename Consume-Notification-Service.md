@@ -56,6 +56,7 @@ Request Body:
   "<<notificationId>>"
 ]
 ```
+>Note: Use below Resend endpoint to resend emails of a specific period, by mentioning startDate and endDate
 ## Resend Email
 ```
 Action      : POST
