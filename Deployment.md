@@ -2,11 +2,18 @@
 * There are two ways you can deploy the resources, one by cloning/forking the [Notification Service](https://github.com/microsoft/notification-provider) repository, creating build pipeline and pointing those build artifacts in your release definition or You could create a release definition that points to the artifacts from our build definition.
 * Clone the ARM Templates from [here](https://github.com/microsoft/notification-provider/tree/main/NotificationService/NotificationService.IaaC) and create a Azure Pipelines or Github Actions release to deploy. Please check a reference release [here](https://microsoftit.visualstudio.com/OneITVSO/_release?definitionId=15101) _(Microsoft Employees only)_ **or** you could _Export_ that reference release pipeline and create a new release pipeline by selecting _Import release pipeline_ and editing the release definition as per your choice.
 
-Your Release in Azure Pipelines would look like this
+Your ARM Template deployment Release in Azure Pipelines would look like this.
+
+1. Use *ARM template deployment* task 
+2. Select *Azure Resource Manager Connection*, *Subscription*, *Resource group* and *Location* as shown below.
 
 ![image](https://user-images.githubusercontent.com/40478560/103342900-afdb0c80-4ab0-11eb-8309-e6471407b9fe.png)
 
-and edit the release definition variables as per your choice. The resources will be prefixed with the value present in AppName variable. For example if the AppName is given as **cspnotificationarmcd**, then following resources will be created:
+3. Browse the Template and template json and provide the values for ARM Template parameters ash shown below(Here it is reading from Release Variables, but you can hard code too) and edit the release definition variables as per your choice.
+![image](https://user-images.githubusercontent.com/18652526/108166545-59866380-711a-11eb-8a94-f0e20379ad4d.png)
+
+The resources will be prefixed with the value present in AppName variable. For example if the AppName is given as **cspnotificationarmcd**, then following resources will be created:
+
 ```
 cspnotificationarmcd-NotificationHandler
 cspnotificationarmcd-NotificationService
