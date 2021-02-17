@@ -65,8 +65,6 @@ Request Body:
   "startDate": "DateTime",
   "endDate": "DateTime"
 }
-
-DateTime Format: 2021-02-03T15:17:38.300Z
 ```
 ## Upload Template
 ```
