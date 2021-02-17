@@ -54,6 +54,8 @@ ClientSecret:<The Client Secret of AAD appId, which is going to be given as Clie
 ## Notification Service App Configuration
 The Below settings have to be configured for the Notification Services to be up and running. Copy below settings to any json file and edit settings as per your choice. 
 
+**Skip MSGraphSetting section in below json, if you want to use DirectSend**
+
 ```yaml
 {
     "AppConfig": {
@@ -131,12 +133,14 @@ Label - Common
 
 and select **Apply** button 
 
-The below settings are to be **configured for Notification Handler** use label **Handler** while saving below settings in the Azure App Configuration. Either manually add the setting by navigating to Configuration Explorer -> Create -> Key Value by providing Key as AllowedMaxResendDurationInDays, value as any duration as per your choice and Label as Handler or save to any json file and follow the procedure of importing the file explained in above section. make sure that you provide label as Handler.
+Similar to above,below settings are to be **configured for Notification Handler** use label **Handler** while saving below settings in the Azure App Configuration. Or, manually add the setting by navigating to Configuration Explorer -> Create -> Key Value by providing Key as AllowedMaxResendDurationInDays.
+
+This value will used to validate number of days . if you use this endpoint */v1/email/resend/{applicationName}/bydaterange*
 ```yaml
 "AllowedMaxResendDurationInDays": "__AllowedMaxResendDurationInDays__"
 ```
 
-The below settings are to be **configured for Notification Queue Processor**
+The below settings are to be **configured for Notification Queue Processor** with label **QueueProcessor**
 Save below settings to any json file and edit them and import to the azure app configuration with label **QueueProcessor** as per the procedure mentioned above.
 ```yaml
 {
@@ -148,6 +152,9 @@ Save below settings to any json file and edit them and import to the azure app c
 ```
 The below settings are to be **configured for Notification Service**
 Save below settings to any json file and edit them and import to the azure app configuration with label **Service** as per the procedure mentioned above.
+
+**Skip DirectSendSetting section in below json, if you want to use MS Graph**
+
 ```yaml
 {
     "DirectSendSetting": {
@@ -164,7 +171,7 @@ Save below settings to any json file and edit them and import to the azure app c
 
 ## Direct Send Configuration Settings
 #### Required Secrets in Key-Vault
-Head on to your key-vault created for your applications.
+Go to your key-vault created for your applications.
 
 Add secret Name **ApplicationAccounts** with Value in below format:
 ```yaml
