@@ -123,7 +123,11 @@ Separator - : (colon)
 Prefix - <leave it empty>
 Label - Common
 ```
+![image](https://user-images.githubusercontent.com/18652526/108168209-e5998a80-711c-11eb-9f8b-d903443121b7.png)
+
 > Please note, The Label should be Common for all of the above settings.
+
+![image](https://user-images.githubusercontent.com/18652526/108169038-352c8600-711e-11eb-84ad-e768cb1b2a47.png)
 
 and select apply button 
 
