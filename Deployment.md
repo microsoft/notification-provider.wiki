@@ -26,9 +26,9 @@ The variables are:
 
 ![image](https://user-images.githubusercontent.com/40478560/107917065-5742ce80-6f8d-11eb-9e8c-c052eed0f517.png)
 
-## Deploying Notification Service
+## Deploying Notification Service in your Azure Subscription
 After the Azure Resources are created from the ARM Template above, please follow the below steps to deploy the Notification Service to the resources.
-* Create a Azure DevOps Build/Github Action using the YML Template [here](https://github.com/microsoft/notification-provider/blob/main/NotificationService-CI.yml). Please check this build [here](https://microsoftit.visualstudio.com/OneITVSO/_build?definitionId=30070) for reference. _(Microsoft Employees only)_ if you prefer to have your build definition.
+* Create a Azure DevOps Build/Github Action using the YML Template [here](https://github.com/microsoft/notification-provider/blob/main/NotificationService-CI.yml). Please check this build [here](https://microsoftit.visualstudio.com/OneITVSO/_build?definitionId=30070) for reference. _(Microsoft Employees only)_. 
 * Create a release to deploy the artifacts created from the build above. Refer to the Release pipeline [here](https://microsoftit.visualstudio.com/OneITVSO/_release?_a=releases&view=mine&definitionId=15238) _(Microsoft Employees only)_ for Reference or Export that reference release pipeline and create a new release pipeline by selecting Import release pipeline and editing the release definition as per your choice. Please provide the Service connection to your Azure Subscription. There would be 6 stages of the pipeline as shown below(3 for Pre-Prod and 3 for Prod):
 
 ![image](https://user-images.githubusercontent.com/40478560/103343321-d77ea480-4ab1-11eb-928e-c98f83923d26.png)
