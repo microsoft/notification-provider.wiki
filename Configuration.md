@@ -86,6 +86,7 @@ The Below settings have to be configured for the Notification Services to be up 
         "RSAKeyUri": "__RSAKeyUri__"
     },
     "MSGraphSetting": {
+        "BaseUrl": "https://graph.microsoft.com",
         "Authority": "https://login.windows.net/{0}",
         "BatchRequestLimit": "4",
         "BatchRequestUrl": "$batch",
@@ -94,13 +95,17 @@ The Below settings have to be configured for the Notification Services to be up 
         "GraphAPIVersion": "v1.0",
         "GraphResourceId": "https://graph.microsoft.com",
         "SendMailUrl": "me/sendMail",
+        "SendInviteUrl": "me/events",
         "TenantId": "72f988bf-86f1-41af-91ab-2d7cd011db47",
         "UserAssertionType": "urn:ietf:params:oauth:grant-type:jwt-bearer"
     },
     "NotificationProviderType": "<DirectSend or Graph depending on your provider type>",
     "RetrySetting": {
         "MaxRetries": "__MaxRetries__",
-        "TransientRetryCount": "__TransientRetryCount__"
+        "TransientRetryCount": "__TransientRetryCount__",
+        "EmailHistoryTableName": "__EmailHistoryTableName__",
+        "MeetingHistoryTableName": "__MeetingHistoryTableName__",
+        "NotificationQueueName": "__NotificationQueueName__"
     },
     "StorageAccount": {
         "BlobContainerName": "__BlobContainerName__",
