@@ -102,14 +102,14 @@ The Below settings have to be configured for the Notification Services to be up 
     "NotificationProviderType": "<DirectSend or Graph depending on your provider type>",
     "RetrySetting": {
         "MaxRetries": "__MaxRetries__",
-        "TransientRetryCount": "__TransientRetryCount__",
-        "EmailHistoryTableName": "__EmailHistoryTableName__",
-        "MeetingHistoryTableName": "__MeetingHistoryTableName__",
-        "NotificationQueueName": "__NotificationQueueName__"
+        "TransientRetryCount": "__TransientRetryCount__"
     },
     "StorageAccount": {
         "BlobContainerName": "__BlobContainerName__",
-        "MailTemplateTableName": "__MailTemplateTableName__"
+        "MailTemplateTableName": "__MailTemplateTableName__",
+        "EmailHistoryTableName": "__EmailHistoryTableName__",
+        "MeetingHistoryTableName": "__MeetingHistoryTableName__",
+        "NotificationQueueName": "__NotificationQueueName__"
     },
     "StorageType": "<StorageType is either StorageAccount or DocumentDB>",
     "UserTokenSetting": {
