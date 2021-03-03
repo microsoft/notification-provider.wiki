@@ -10,8 +10,8 @@
  5. Provide subject line, alert rule name, description, resource group and severity. 
     
 ## Alert on mailbox limit exhausted
- Follow 'Steps to create alert' to create alert for mailbox limit exhausted.
- Use below query for <QueryPlaceholder> 
+ * Follow 'Steps to create alert' to create alert for mailbox limit exhausted.
+ * Use below query for <QueryPlaceholder> 
   `customEvents|where name contains 'Mail Box Exhausted'`
 
 ## Steps to create alert.
