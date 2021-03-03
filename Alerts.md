@@ -1,6 +1,9 @@
 ## Alert on send notification failures
  1. Create alert rule in application insights by following the [link](https://docs.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-log)
  2. Add condition with following details
+    > * afd
+    > * bbd
+    
       >a. Query for the alert rule
         `customEvents
          |where name contains 'Mail Send Failed'`
