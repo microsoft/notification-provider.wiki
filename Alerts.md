@@ -1,9 +1,11 @@
 ## Alert on send notification failures
+This alert triggers email whenever the notification failure count is greater than the threshold count configured. 
  * Follow 'Steps to create alert' to create alert for mailbox limit exhausted.
  * Use below query for placeholder [QueryPlaceholder] 
     > * `customEvents|where name contains 'Mail Send Failed'`
 
 ## Alert on mailbox limit exhausted
+This alert triggers email whenever there mailbox limit is exhausted for a mailbox in use. 
  * Follow 'Steps to create alert' to create alert for mailbox limit exhausted.
  * Use below query for placeholder [QueryPlaceholder] 
     > * `customEvents|where name contains 'Mail Box Exhausted'`
