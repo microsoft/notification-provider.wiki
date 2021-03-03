@@ -8,7 +8,7 @@ This alert triggers email whenever the notification failure count is greater tha
 This alert triggers email whenever there mailbox limit is exhausted for a mailbox in use. 
  * Follow **Steps to create alert** to create alert for mailbox limit exhausted.
  * Use below query for placeholder [QueryPlaceholder] 
-    > * `customEvents|where name contains 'Mail Box Exhausted'`
+    > * `customEvents|where name contains 'Mail Box Limit Exhausted'`
 
 ## Steps to create alert
  1. Create alert rule in application insights by following the [link](https://docs.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-log)
