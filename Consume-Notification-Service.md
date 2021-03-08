@@ -39,7 +39,7 @@ Request Body:
     ],
     "sensitivity": 0,
     "replyTo": "string",
-    "templateName": "string",
+    "templateId": "string",
     "templateData": "string",
     "notificationId": "string",
     "sendOnUtcDate": "2020-10-30T06:35:30.270Z",
@@ -75,7 +75,7 @@ Action      : POST
 URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/email/mailTemplate/{applicationName}
 Request Body:
 {
-  "templateName": "string",
+  "templateId": "string",
   "description": "string",
   "content": "string",
   "templateType": "string"
@@ -126,7 +126,7 @@ Request Body:
     "isResponseRequested": true,
     "isCancel": true,
     "isPrivate": true,
-    "templateName": "string",
+    "templateId": "string",
     "templateData": "string",
     "occurrenceId": "2020-12-18T06:01:34.637Z",
     "sequenceNumber": 0,
