@@ -126,7 +126,7 @@ Request Body:
     "isResponseRequested": true,
     "isCancel": true,
     "isPrivate": true,
-    "templateId": "string",
+    "templateName": "string",
     "templateData": "string",
     "occurrenceId": "2020-12-18T06:01:34.637Z",
     "sequenceNumber": 0,
