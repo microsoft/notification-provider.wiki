@@ -163,7 +163,6 @@ Save below settings to any json file and edit them and import to the azure app c
 ```yaml
 {
     "DirectSendSetting": {
-        "DisplayName": "__DirectSendSettingDisplayName__",
         "FromAddress": "__DirectSendSettingFromAddress__",
         "FromAddressDisplayName": "__DirectSendSettingFromAddressDisplayName__",
         "SmtpPort": "25",
