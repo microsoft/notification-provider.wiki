@@ -151,10 +151,10 @@ Save below settings to any json file and edit them and import to the azure app c
 {
     "ClientId": "<Client Id which is required to communicate with the notification service whose secret was given as ClientSecret in above keyvault settings>",
     "HttpTimeOutInSeconds": "500",
-    "NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__",
-    "AzureFunctionsJobHost__extensions__queues__batchSize": "16"
+    "NotificationServiceEndpoint": "__https://<notificationservicedeployed>.azurewebsites.net/__"    
 }
 ```
+
 The below settings are to be **configured for Notification Service**
 Save below settings to any json file and edit them and import to the azure app configuration with label **Service** as per the procedure mentioned above.
 
@@ -185,7 +185,11 @@ Add secret Name **ApplicationAccounts** with Value in below format:
     "ValidAppIds": {semi-colon separated client-ids which can be used for authentication}
   }
 ]
+
 ```
+#### Add below setting in Function App Configuration, which will enable parallel processing
+
+"AzureFunctionsJobHost__extensions__queues__batchSize": 16
 
 ## Graph API configuration Settings
 ### Required Secrets in Key-Vault
