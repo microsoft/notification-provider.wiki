@@ -187,7 +187,7 @@ Add secret Name **ApplicationAccounts** with Value in below format:
 ]
 
 ```
-#### If you are using DirectSend, add below setting in Function App Configuration, which will enable parallel processing od messages
+#### If you are using DirectSend, add below setting in Function App Configuration, which will enable parallel processing of messages
 ```
 "AzureFunctionsJobHost__extensions__queues__batchSize": 16
 ```
