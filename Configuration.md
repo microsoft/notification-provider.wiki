@@ -187,9 +187,10 @@ Add secret Name **ApplicationAccounts** with Value in below format:
 ]
 
 ```
-#### Add below setting in Function App Configuration, which will enable parallel processing
-
+#### If you are using DirectSend, add below setting in Function App Configuration, which will enable parallel processing od messages
+```
 "AzureFunctionsJobHost__extensions__queues__batchSize": 16
+```
 
 ## Graph API configuration Settings
 ### Required Secrets in Key-Vault
