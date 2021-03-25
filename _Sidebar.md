@@ -43,3 +43,5 @@
 [Trobleshoot Notification Services](https://github.com/microsoft/notification-provider/wiki/Troubleshoot-Notification-Services)
 
 [Alerts](https://github.com/microsoft/notification-provider/wiki/alerts)
+
+[Notification Provider Client](https://github.com/microsoft/notification-provider/wiki/Notification-Provider-Client)
