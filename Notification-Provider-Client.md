@@ -8,6 +8,7 @@ Notification Provider Client is an user interface for notification history, filt
   * AAD app registration.
     **Note**: do not use the same AAD app used while onboarding Notification Provider Service.
   * Requires AAD V2 App Registration for both Notification Provider Service and Notification Client AAD Apps.
+  * A Storage Account with static-website hosting capability. 
 
  ## AAD App Configurations 
   Configuration for Notification Service AAD app
