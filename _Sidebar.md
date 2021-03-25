@@ -33,8 +33,12 @@
 * [Queue Emails](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#queue-emails)
 * [Resend Emails](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#resend-email)
 * [Upload Template](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#upload-template)
-* [Get all Templates](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-all-templates)
+* [Get Template By TemplateName](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-all-templates)
 * [Queue Meeting Notification](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#queue-meeting-notification)
+* [Get Applications](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-application)
+* [Get Applications](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-email-notifications-history)
+* [Get Applications](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-email-notification-content)
+* [Get Applications](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-all-templates)
 
 [Cost to Consumer](https://github.com/microsoft/notification-provider/wiki/Cost-to-Customer)
 
