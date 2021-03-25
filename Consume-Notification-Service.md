@@ -90,7 +90,7 @@ URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/email/
 >**_Note_:** Currently meeting invite is implemented only with Provider as DirectSend. This API will not work, if NotificationProvider is Graph
 ```
 Action      : POST
-URL         : https://<app-name>-notificationhandler.azurewebsites.net//v1/meetinginvite/queue/{applicationName}
+URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/meetinginvite/queue/{applicationName}
 Request Body:
 [
   {
@@ -135,4 +135,63 @@ Request Body:
     "trackingId": "string"
   }
 ]
+```
+## Get Application
+```
+Action      : GET
+URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1​/report​/applications
+```
+## Get Email Notifications History
+```
+Action      : POST
+URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/notifications
+Request Body:
+{
+  "notificationTypeFilter": [
+    0
+  ],
+  "notificationPriorityFilter": [
+    0
+  ],
+  "applicationFilter": [
+    "string"
+  ],
+  "notificationIdsFilter": [
+    "string"
+  ],
+  "accountsUsedFilter": [
+    "string"
+  ],
+  "notificationStatusFilter": [
+    0
+  ],
+  "mailSensitivityFilter": [
+    0
+  ],
+  "createdDateTimeStart": "string",
+  "createdDateTimeEnd": "string",
+  "updatedDateTimeStart": "string",
+  "updatedDateTimeEnd": "string",
+  "sendOnUtcDateStart": "string",
+  "sendOnUtcDateEnd": "string",
+  "skip": 0,
+  "take": 0,
+  "token": {
+    "nextPartitionKey": "string",
+    "nextRowKey": "string",
+    "nextTableName": "string",
+    "targetLocation": 0
+  }
+}
+```
+## Get Email Notifications Content
+```
+Action      : GET
+URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/notificationMessage/{applicationName}/{notificationId}
+```
+
+## Get All Templates
+```
+Action      : GET
+URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/templates/{applicationName}
 ```
