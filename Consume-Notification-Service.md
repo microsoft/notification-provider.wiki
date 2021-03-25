@@ -81,7 +81,7 @@ Request Body:
   "templateType": "string"
 }
 ```
-## Get All Templates
+## Get Template by TemplateName
 ```
 Action      : GET
 URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/email/mailTemplate/{applicationName}/{mailTemplateName}
