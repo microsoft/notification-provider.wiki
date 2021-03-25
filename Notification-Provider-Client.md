@@ -20,6 +20,8 @@ Notification Provider Client is an user interface for notification history, filt
   * Go to "API Permissions", click on "+ Add a Permission". 
   * Go to "My APIs" Tab and select the AAD App for Notification Provider Service and Add this permission. 
   * Go to Authentication and add Notification Client URL in Redirect URL list under Single-page Application.
-
+ 
+ ## Build Pipeline
+ 
  
 
