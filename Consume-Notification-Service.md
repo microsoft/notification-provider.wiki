@@ -184,7 +184,7 @@ Request Body:
   }
 }
 ```
-## Get Email Notifications Content
+## Get Email Notification Content
 ```
 Action      : GET
 URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/notificationMessage/{applicationName}/{notificationId}
