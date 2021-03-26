@@ -118,7 +118,7 @@ Notification Provider Client is an user interface for notification history, filt
 
    ```
    
-  ** Add following variables in azure pipeline for providing configuratios to be replace in config.js file. 
+  * Add following variables in azure pipeline for providing configuratios to be replace in config.js file. 
     <img width="932" alt="release-Variables" src="https://user-images.githubusercontent.com/75619211/112599061-6a22ab80-8e35-11eb-88e9-041ca587e606.PNG">
 
     In the above variables, all the endpoints are absolute url from Notification Handler service.
