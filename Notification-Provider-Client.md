@@ -25,10 +25,20 @@ Notification Provider Client is an user interface for notification history, filt
  Please add the AAD App CliendId used in Notification Service Client, to ValidAppIdList under the respective Application in ApplicationAccounts setting in keyvault.
 
 ## Build Pipeline
-   Create build pipeline with following tasks as shown in the screenshot below, for continuous integration.
-  <img width="908" alt="clientBuidpipeline" src="https://user-images.githubusercontent.com/75619211/112593687-dbf6f700-8e2d-11eb-8ef6-53bd9bd8e195.PNG">
+   Create build pipeline with following tasks as shown in the screenshots below, for continuous integration.
+   <img width="1052" alt="build-1" src="https://user-images.githubusercontent.com/75619211/112595281-3002db00-8e30-11eb-80d6-1e95410c9754.PNG">
+   <img width="1092" alt="build-2" src="https://user-images.githubusercontent.com/75619211/112595338-4a3cb900-8e30-11eb-9ff3-e7dcb7e528d8.PNG">
+   <img width="1101" alt="build-3" src="https://user-images.githubusercontent.com/75619211/112595435-71938600-8e30-11eb-8247-06a33c7a98ac.PNG">
+   <img width="1048" alt="build-4" src="https://user-images.githubusercontent.com/75619211/112595440-72c4b300-8e30-11eb-8fd1-fccd8eb84667.PNG">
+   <img width="1105" alt="build-5" src="https://user-images.githubusercontent.com/75619211/112595442-735d4980-8e30-11eb-845e-2918c182a3ac.PNG">
+
+
 ## Release Pipeline
-  To 
+   <img width="1093" alt="release-1" src="https://user-images.githubusercontent.com/75619211/112595535-912aae80-8e30-11eb-8b49-31ab20693507.PNG">
+   <img width="1108" alt="release-2" src="https://user-images.githubusercontent.com/75619211/112595540-925bdb80-8e30-11eb-9e42-dcff79bac02f.PNG">
+   <img width="1101" alt="release-3" src="https://user-images.githubusercontent.com/75619211/112595544-92f47200-8e30-11eb-89b0-ab162809e7f8.PNG">
+   <img width="1082" alt="release-4" src="https://user-images.githubusercontent.com/75619211/112595546-938d0880-8e30-11eb-8e99-fcba2a925abd.PNG">
+
 
 
  
