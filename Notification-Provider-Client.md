@@ -114,9 +114,15 @@ Notification Provider Client is an user interface for notification history, filt
        scriptType: bash
        scriptLocation: inlineScript
        inlineScript: 'az storage blob upload-batch -d "\$web" --account-name "<storage-account-name>" "$(System.DefaultWorkingDirectory)/_NotificationServiceClient-GithubCI/unzip/nsbuild/build/"'
-    workingDirectory: '$(System.DefaultWorkingDirectory)/nsbuild/dist'
+       workingDirectory: '$(System.DefaultWorkingDirectory)/nsbuild/dist'
 
    ```
- 
- 
+   
+  ** Add following variables in azure pipeline for providing configuratios to be replace in config.js file. 
+    <img width="932" alt="release-Variables" src="https://user-images.githubusercontent.com/75619211/112599061-6a22ab80-8e35-11eb-88e9-041ca587e606.PNG">
+
+    In the above variables, all the endpoints are absolute url from Notification Handler service.
+    ApiScope: This will be the scope we have defined under AAD App for Notification Service Provider. 
+    ClientID: This will be ClientId/AppId of AAD App created for Notification Service Client.
+    RecordsPerPage: This represent the no. of records per page displayed in mailbox history ui. 
 
