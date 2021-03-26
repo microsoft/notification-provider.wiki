@@ -21,7 +21,14 @@ Notification Provider Client is an user interface for notification history, filt
   * Go to "My APIs" Tab and select the AAD App for Notification Provider Service and Add this permission. 
   * Go to Authentication and add Notification Client URL in Redirect URL list under Single-page Application.
  
- ## Build Pipeline
+ ## Update Notification Service KeyVault Config
+ Please add the AAD App CliendId used in Notification Service Client, to ValidAppIdList under the respective Application in ApplicationAccounts setting in keyvault.
+
+## Build Pipeline
+
+## Release Pipeline
+
+
  
  
 
