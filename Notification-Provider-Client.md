@@ -25,8 +25,10 @@ Notification Provider Client is an user interface for notification history, filt
  Please add the AAD App CliendId used in Notification Service Client, to ValidAppIdList under the respective Application in ApplicationAccounts setting in keyvault.
 
 ## Build Pipeline
-
+   Create build pipeline with following tasks as shown in the screenshot below, for continuous integration.
+  <img width="908" alt="clientBuidpipeline" src="https://user-images.githubusercontent.com/75619211/112593687-dbf6f700-8e2d-11eb-8ef6-53bd9bd8e195.PNG">
 ## Release Pipeline
+  To 
 
 
  
