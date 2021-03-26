@@ -26,21 +26,89 @@ Notification Provider Client is an user interface for notification history, filt
 
 ## Build Pipeline
    Create build pipeline with following tasks as shown in the screenshots below, for continuous integration.
+
+   * Select Source/Repository from Github.  
    <img width="1052" alt="build-1" src="https://user-images.githubusercontent.com/75619211/112595281-3002db00-8e30-11eb-80d6-1e95410c9754.PNG">
+   
+   * NPM install task. 
    <img width="1092" alt="build-2" src="https://user-images.githubusercontent.com/75619211/112595338-4a3cb900-8e30-11eb-9ff3-e7dcb7e528d8.PNG">
+   
+   * NPM build Task.
    <img width="1101" alt="build-3" src="https://user-images.githubusercontent.com/75619211/112595435-71938600-8e30-11eb-8247-06a33c7a98ac.PNG">
+   
+   * Archive Task.
    <img width="1048" alt="build-4" src="https://user-images.githubusercontent.com/75619211/112595440-72c4b300-8e30-11eb-8fd1-fccd8eb84667.PNG">
+
+   * Publish Artifact Task.
    <img width="1105" alt="build-5" src="https://user-images.githubusercontent.com/75619211/112595442-735d4980-8e30-11eb-845e-2918c182a3ac.PNG">
+   
+  * Build pipeline yaml file. 
+  ```
+   pool:
+     name: Azure Pipelines
+     demands: npm
+   
+   steps:
+   - task: Npm@1
+     displayName: 'npm install'
+     inputs:
+       workingDir: 'NotificationService-client'
+       verbose: true
+       customEndpoint: 'CSEO Coherence NPM Feed, M365 NPM Feed'
+   
+   - task: Npm@1
+     displayName: 'npm build'
+     inputs:
+       command: custom
+       workingDir: 'NotificationService-client'
+       verbose: false
+       customCommand: 'run build'
+       customEndpoint: 'CSEO Coherence NPM Feed, M365 NPM Feed'
+
+   - task: ArchiveFiles@2
+     displayName: 'Archive Files'
+     inputs:
+       rootFolderOrFile: 'NotificationService-client/build'
+       archiveFile: '$(Build.ArtifactStagingDirectory)/nsbuild.zip'
+
+   - task: PublishBuildArtifacts@1
+     displayName: 'Publish Artifact: nsdrop'
+     inputs:
+       ArtifactName: nsdrop
+
+  ```
 
 
 ## Release Pipeline
+   Pelase follow the steps below to setup release pipeline. 
+   
+   * Create an Agent Job for notification service client release.
    <img width="1093" alt="release-1" src="https://user-images.githubusercontent.com/75619211/112595535-912aae80-8e30-11eb-8b49-31ab20693507.PNG">
+
+   * Extract files task to extract the artifact published in build pipeline.
    <img width="1108" alt="release-2" src="https://user-images.githubusercontent.com/75619211/112595540-925bdb80-8e30-11eb-9e42-dcff79bac02f.PNG">
+
+   * Tokenize tokens in configuration, this step is required to replace config values in config.js file based on release environment. The value for tokens must already be added in variables in the release-pipeline.
    <img width="1101" alt="release-3" src="https://user-images.githubusercontent.com/75619211/112595544-92f47200-8e30-11eb-89b0-ab162809e7f8.PNG">
+
+   * Azure CLI task to deploy the client code to Azure Storage Account.  
+     In the inline-script, please provide the Storage Account name value for key --account-name. 
    <img width="1082" alt="release-4" src="https://user-images.githubusercontent.com/75619211/112595546-938d0880-8e30-11eb-8e99-fcba2a925abd.PNG">
 
+  
+   * Release pipeline yaml file.
+   ```
+   steps:
+   - task: AzureCLI@2
+     displayName: 'Azure CLI '
+     inputs:
+       azureSubscription: '<subscriptoin-name>'
+       scriptType: bash
+       scriptLocation: inlineScript
+       inlineScript: 'az storage blob upload-batch -d "\$web" --account-name "<storage-account-name>" "$(System.DefaultWorkingDirectory)/_NotificationServiceClient-GithubCI/unzip/nsbuild/build/"'
+    workingDirectory: '$(System.DefaultWorkingDirectory)/nsbuild/dist'
 
-
+   ```
  
  
 
