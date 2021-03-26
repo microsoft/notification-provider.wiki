@@ -48,40 +48,40 @@ Notification Provider Client is an user interface for notification history, filt
    
 
   * Build pipeline yaml file. 
-  ```
-   pool:
-     name: Azure Pipelines
-     demands: npm
+     ```
+      pool:
+        name: Azure Pipelines
+        demands: npm
    
-   steps:
-   - task: Npm@1
-     displayName: 'npm install'
-     inputs:
-       workingDir: 'NotificationService-client'
-       verbose: true
-       customEndpoint: 'CSEO Coherence NPM Feed, M365 NPM Feed'
+      steps:
+      - task: Npm@1
+        displayName: 'npm install'
+        inputs:
+          workingDir: 'NotificationService-client'
+          verbose: true
+          customEndpoint: 'CSEO Coherence NPM Feed, M365 NPM Feed'
    
-   - task: Npm@1
-     displayName: 'npm build'
-     inputs:
-       command: custom
-       workingDir: 'NotificationService-client'
-       verbose: false
-       customCommand: 'run build'
-       customEndpoint: 'CSEO Coherence NPM Feed, M365 NPM Feed'
+      - task: Npm@1
+        displayName: 'npm build'
+        inputs:
+          command: custom
+          workingDir: 'NotificationService-client'
+          verbose: false
+          customCommand: 'run build'
+          customEndpoint: 'CSEO Coherence NPM Feed, M365 NPM Feed'
 
-   - task: ArchiveFiles@2
-     displayName: 'Archive Files'
-     inputs:
-       rootFolderOrFile: 'NotificationService-client/build'
-       archiveFile: '$(Build.ArtifactStagingDirectory)/nsbuild.zip'
+      - task: ArchiveFiles@2
+        displayName: 'Archive Files'
+        inputs:
+          rootFolderOrFile: 'NotificationService-client/build'
+          archiveFile: '$(Build.ArtifactStagingDirectory)/nsbuild.zip'
 
-   - task: PublishBuildArtifacts@1
-     displayName: 'Publish Artifact: nsdrop'
-     inputs:
-       ArtifactName: nsdrop
+      - task: PublishBuildArtifacts@1
+        displayName: 'Publish Artifact: nsdrop'
+        inputs:
+          ArtifactName: nsdrop
 
-  ```
+     ```
 
 
 ## Release Pipeline
@@ -105,18 +105,18 @@ Notification Provider Client is an user interface for notification history, filt
 
   
    * Release pipeline yaml file.
-   ```
-   steps:
-   - task: AzureCLI@2
-     displayName: 'Azure CLI '
-     inputs:
-       azureSubscription: '<subscriptoin-name>'
-       scriptType: bash
-       scriptLocation: inlineScript
-       inlineScript: 'az storage blob upload-batch -d "\$web" --account-name "<storage-account-name>" "$(System.DefaultWorkingDirectory)/_NotificationServiceClient-GithubCI/unzip/nsbuild/build/"'
-       workingDirectory: '$(System.DefaultWorkingDirectory)/nsbuild/dist'
+     ```
+      steps:
+      - task: AzureCLI@2
+        displayName: 'Azure CLI '
+        inputs:
+          azureSubscription: '<subscriptoin-name>'
+          scriptType: bash
+          scriptLocation: inlineScript
+          inlineScript: 'az storage blob upload-batch -d "\$web" --account-name "<storage-account-name>" "$(System.DefaultWorkingDirectory)/_NotificationServiceClient-GithubCI/unzip/nsbuild/build/"'
+          workingDirectory: '$(System.DefaultWorkingDirectory)/nsbuild/dist'
 
-   ```
+      ```
    
   * Add following variables in azure pipeline for providing configuratios to be replace in config.js file. 
     <img width="932" alt="release-Variables" src="https://user-images.githubusercontent.com/75619211/112599061-6a22ab80-8e35-11eb-88e9-041ca587e606.PNG">
