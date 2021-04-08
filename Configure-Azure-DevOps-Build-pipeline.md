@@ -25,3 +25,4 @@ To create Azure DevOps Build pipeline with this git hub repo, below are the pre-
 
 ![](https://user-images.githubusercontent.com/18652526/114021690-95be8080-988e-11eb-9fda-5fa757f2f795.png)
 
+7. Save and run the pipeline
