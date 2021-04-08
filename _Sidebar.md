@@ -17,6 +17,8 @@
 * [Direct Send](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers#onboarding-to-direct-send)
 * [Procuring Mailbox with Send-As permissions](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers#procuring-a-mail-box-and-configuring-send-as-permission)
 
+[Create Azure DevOps Pipeline](https://github.com/microsoft/notification-provider/wiki/Configure-Azure-DevOps-Build-pipeline)
+
 [Deployment](https://github.com/microsoft/notification-provider/wiki/Deployment)
 * [Resource Creation](https://github.com/microsoft/notification-provider/wiki/Deployment#create-the-required-resources)
 * [Deploying Service](https://github.com/microsoft/notification-provider/wiki/Deployment#deploying-notification-service)
