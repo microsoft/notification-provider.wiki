@@ -189,7 +189,51 @@ Request Body:
 Action      : GET
 URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/notificationMessage/{applicationName}/{notificationId}
 ```
-
+## Get Email Notifications History
+```
+Action      : POST
+URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/meetingInvites
+Request Body:
+{
+  "notificationPriorityFilter": [
+    0
+  ],
+  "applicationFilter": [
+    "string"
+  ],
+  "notificationIdsFilter": [
+    "string"
+  ],
+  "trackingIdsFilter": [
+    "string"
+  ],
+  "accountsUsedFilter": [
+    "string"
+  ],
+  "notificationStatusFilter": [
+    0
+  ],
+  "createdDateTimeStart": "string",
+  "createdDateTimeEnd": "string",
+  "updatedDateTimeStart": "string",
+  "updatedDateTimeEnd": "string",
+  "sendOnUtcDateStart": "string",
+  "sendOnUtcDateEnd": "string",
+  "skip": 0,
+  "take": 0,
+  "token": {
+    "nextPartitionKey": "string",
+    "nextRowKey": "string",
+    "nextTableName": "string",
+    "targetLocation": 0
+  }
+}
+```
+## Get Meeting Notification Content
+```
+Action      : GET
+URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/meetingMessage/{applicationName}/{notificationId}
+```
 ## Get All Templates
 ```
 Action      : GET
