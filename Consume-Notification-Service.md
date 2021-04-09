@@ -189,7 +189,7 @@ Request Body:
 Action      : GET
 URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/notificationMessage/{applicationName}/{notificationId}
 ```
-## Get Email Notifications History
+## Get Meeting Notifications History
 ```
 Action      : POST
 URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/meetingInvites
