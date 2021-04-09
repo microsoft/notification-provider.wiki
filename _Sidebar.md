@@ -41,6 +41,8 @@
 * [Get Applications](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-application)
 * [Get Email History](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-email-notifications-history)
 * [Get Email Notification Content](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-email-notification-content)
+* [Get Meeting History](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-meeting-notifications-history)
+* [Get Meeting Notification Content](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-meeting-notification-content)
 * [Get All Templates](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-all-templates)
 
 [Cost to Consumer](https://github.com/microsoft/notification-provider/wiki/Cost-to-Customer)
