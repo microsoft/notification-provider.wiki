@@ -25,8 +25,18 @@ Notification Provider Client is an user interface for notification history, filt
  Please add the AAD App CliendId used in Notification Service Client, to ValidAppIdList under the respective Application in ApplicationAccounts setting in keyvault.
  
  ## Setup Azure Storage Account
-    For static website, please create a Storage Account with Account Kind as StorageV2. 
-    
+ * For static website deployment, please create a Storage Account with Account Kind as StorageV2 as shown in the below screenshot.
+
+   <img width="1238" alt="StorageAccount_nsclient" src="https://user-images.githubusercontent.com/75619211/115695101-1c8b5700-a37f-11eb-94b9-5ebeddd57827.PNG">
+   
+ * Go to static website in left navigation and provide the "Index document name" and "Error document path" as index.html as shown in the below screenshot.
+
+   <img width="1243" alt="static web settings" src="https://user-images.githubusercontent.com/75619211/115694998-08475a00-a37f-11eb-95c8-0c94e2f6a640.PNG">
+ 
+ * The deployment will should go to $web container with top level file structure as shown in the below screenshot.
+
+   <img width="1266" alt="storage deployment container" src="https://user-images.githubusercontent.com/75619211/115695066-14cbb280-a37f-11eb-8f54-0aa03fc7d734.PNG"> 
+
 
 ## Build Pipeline
    Create build pipeline with following tasks as shown in the screenshots below, for continuous integration.
