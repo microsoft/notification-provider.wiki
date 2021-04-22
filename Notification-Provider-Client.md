@@ -23,6 +23,10 @@ Notification Provider Client is an user interface for notification history, filt
  
  ## Update Notification Service KeyVault Config
  Please add the AAD App CliendId used in Notification Service Client, to ValidAppIdList under the respective Application in ApplicationAccounts setting in keyvault.
+ 
+ ## Setup Azure Storage Account
+    For static website, please create a Storage Account with Account Kind as StorageV2. 
+    
 
 ## Build Pipeline
    Create build pipeline with following tasks as shown in the screenshots below, for continuous integration.
