@@ -239,3 +239,12 @@ URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report
 Action      : GET
 URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/report/templates/{applicationName}
 ```
+## Resend Meeting Invite
+```
+Action      : POST
+URL         : https://<app-name>-notificationhandler.azurewebsites.net/v1/meetinginvite/resend/{applicationName}
+Request Body:
+[
+  "<<notificationId>>"
+]
+```
