@@ -44,6 +44,7 @@
 * [Get Meeting History](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-meeting-notifications-history)
 * [Get Meeting Notification Content](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-meeting-notification-content)
 * [Get All Templates](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#get-all-templates)
+* [Resend Meeting Invite](https://github.com/microsoft/notification-provider/wiki/Consume-Notification-Service#resend-meeting-invite)
 
 [Cost to Consumer](https://github.com/microsoft/notification-provider/wiki/Cost-to-Customer)
 
