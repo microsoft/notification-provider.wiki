@@ -16,6 +16,7 @@ Notification Provider Client is an user interface for notification history, filt
    Steps
    * Go to AAD App for Notification-Service -> Manifest 
    * Update value against key "accessTokenAcceptedVersion" to 2. please see the below screenshot.
+     
      <img width="568" alt="aadversionupdate" src="https://user-images.githubusercontent.com/75619211/115871800-a3633100-a45e-11eb-91db-1ff84b6b27d3.PNG">
  
  * Update configuration for notification-service
