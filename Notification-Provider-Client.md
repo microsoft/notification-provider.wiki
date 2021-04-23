@@ -10,6 +10,19 @@ Notification Provider Client is an user interface for notification history, filt
   * Requires AAD V2 App Registration for both Notification Provider Service and Notification Client AAD Apps.
   * A Storage Account with static-website hosting capability. 
 
+ ## Enable AADv2 for Notification-Service
+ Please do the following changes to enable AADv2 in Notification-Service
+ * Update AAD App registration version to 2.
+   Steps
+   * Go to AAD App for Notification-Service -> Manifest 
+   * Update value against key "accessTokenAcceptedVersion" to 2. please see the below screenshot.
+     <img width="568" alt="aadversionupdate" src="https://user-images.githubusercontent.com/75619211/115871800-a3633100-a45e-11eb-91db-1ff84b6b27d3.PNG">
+ 
+ * Update configuration for notification-service
+   Steps
+   * Go to Azure App Configuration -> Configuration Explorer 
+   * Append "/v2" to value against key "BearerTokenAuthentication:Issuer"
+
  ## AAD App Configurations 
   * Configuration for Notification Service AAD app
     * Go to "Expose an Api" and add a scope by clicking on '+ Add a Scope'. This scope will be used for Authorizing the Notification ui requests at Notitication service level. 
