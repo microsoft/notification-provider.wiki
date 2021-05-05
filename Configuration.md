@@ -117,9 +117,8 @@ The Below settings have to be configured for the Notification Services to be up 
         "ClientId": "<ClientId of AAD app for which graph mail.send has been consented>"
     }
 }
-
-*Note: * BlobContainerName and NotificaitonQueueName should contain only "small alphabates" and "-". 
 ```
+**Note: BlobContainerName and NotificaitonQueueName should contain only "small alphabates" and "-".**
 
 From Azure portal, navigate to Azure App Configuration that has been created in deployment step. 
 From left pane select Operations -> Import/export and Enable Import. select below settings from drop down list  
