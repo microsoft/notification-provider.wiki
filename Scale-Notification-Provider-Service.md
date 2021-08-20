@@ -2,7 +2,7 @@
   All the services in notification provider can be scaled in/out independently.
 * **Notification Handler**: This service exposes endpoints to be consumed and is forefront for most of the actions such sending asynchronous notifications, managing templates, getting notifications history etc. As per the load requirement this service can be scaled in/out. The important point to note here is, whenever this service is scaled, the other services _Notification queue processor_ (Function App) and _Notification Service_ (Azure App Service) must also be scaled. 
 
-* **Notification Service**: This service is consumed by Function App to process queued notifications. This service can be scaled in/out as per load requirement to send notifications. This service can be used to send synchronous notifications in some scenarios which requires notifications be sent immediately such as sending OTP. 
+* **Notification Service**: This service is consumed by Function App to process queued notifications. This service can be scaled in/out as per load requirement to send notifications. This service can be used to send synchronous notifications in some scenarios which requires notifications be sent immediately. 
 
 * **Notification Queue Processor**: This service consumes the notification message from queue and gets those processed with _Notification Service_. This service can be scaled in/out without any issues. No duplicate message will be processed even if this service has multiple instance running. 
 
