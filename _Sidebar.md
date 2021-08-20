@@ -56,3 +56,6 @@
 
 [Notification Provider Client](https://github.com/microsoft/notification-provider/wiki/Notification-Provider-Client)
 * [Build and Release](https://github.com/microsoft/notification-provider/wiki/Build-and-Release-pipeline-setup)
+
+[Notification Provider Scale In/Out](https://github.com/microsoft/notification-provider/wiki/Scale-Notification-Provider-Service)
+* 
