@@ -50,7 +50,7 @@
 
 [Direct Send Nuget](https://github.com/microsoft/notification-provider/wiki/Direct-Send-Nuget)
 
-[Trobleshoot Notification Services](https://github.com/microsoft/notification-provider/wiki/Troubleshoot-Notification-Services)
+[Troubleshoot Notification Services](https://github.com/microsoft/notification-provider/wiki/Troubleshoot-Notification-Services)
 
 [Alerts](https://github.com/microsoft/notification-provider/wiki/alerts)
 
