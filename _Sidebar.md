@@ -58,4 +58,6 @@
 * [Build and Release](https://github.com/microsoft/notification-provider/wiki/Build-and-Release-pipeline-setup)
 
 [Notification Provider Scale In/Out](https://github.com/microsoft/notification-provider/wiki/Scale-Notification-Provider-Service)
-* 
+* [Performance Improvement](https://github.com/microsoft/notification-provider/wiki/Performance-Improvement)
+* [Performance Metrics](https://github.com/microsoft/notification-provider/wiki/Performance-Metrics-with-respect-to-configuration-value)
+* [Performance Limitations](https://github.com/microsoft/notification-provider/wiki/Performance-Limitations)
