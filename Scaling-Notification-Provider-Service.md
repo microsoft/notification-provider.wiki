@@ -29,7 +29,7 @@
 
 
 # Performance Limitations
- * Notification Send for some notifications(~20-30 messages) may fail on higher load ( more than 500 message per min) with exception **_Application is over its MailboxConcurrency limit_**.This exception is because of [throttling limit](https://docs.microsoft.com/en-us/graph/throttling) from Graph Apis. The failed messages will be successful when retried. It is advisable to keep the configuration value with provider type _Graph_ must not exceed **16** with single instance of _Notification Service_.
+ * Notification Send for some notifications(~20-30 messages) may fail on higher load ( more than 500 message per min) with exception **_Application is over its MailboxConcurrency limit_**.This exception is because of [throttling limit](https://docs.microsoft.com/en-us/graph/throttling) from Graph Apis. The failed messages will be successful when retried with resend. It is advisable to keep the configuration value with provider type _Graph_ must not exceed **16** with single instance of _Notification Service_.
  
  * More instances of _Notification Service_ may also cause _Application is over its MailboxConcurrency limit_ exception, as more instance will try creating more number of concurrent connections. 
 
