@@ -13,6 +13,7 @@
 [Architecture](https://github.com/microsoft/notification-provider/wiki/Architecture)
 
 [Onboarding to Notification Providers](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers)
+* [Scale In/Out](https://github.com/microsoft/notification-provider/wiki/Scale-Notification-Provider-Service#scale-inout)
 * [Graph API](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers#onboarding-to-graph-api)
 * [Direct Send](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers#onboarding-to-direct-send)
 * [Procuring Mailbox with Send-As permissions](https://github.com/microsoft/notification-provider/wiki/Onboarding-to-Notification-Providers#procuring-a-mail-box-and-configuring-send-as-permission)
