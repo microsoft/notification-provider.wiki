@@ -13,7 +13,7 @@
 <img width="900" alt="Function App Setting" src="https://user-images.githubusercontent.com/75619211/130191490-4e5e100b-2ee2-4b55-ab2c-b413f2f207d8.png">
 
 <br><br/>
-**Message processing performance with respect to configuration value**
+# Performance Metrics with respect to configuration value
 --------------------------------------------------------------------------
 
 |Notification Provider| Configuration Value (_AzureFunctionsJobHost_extensions_queues_batchSize_) | Message/Min |
