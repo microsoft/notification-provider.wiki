@@ -8,6 +8,31 @@
 
 
 # Improve notification processing
-  The default batch-size for message consumption from queue using _Queue Triggered Function Apps_ (Notification Queue Processor) is 1. We can set the default batch-size of message consumption using configuration key **AzureFunctionsJobHost_extensions_queues_batchSize**. This setting will improve the notification message processing performance drastically. Please see the below table for more insights.
+  The default batch-size for message consumption from queue using _Queue Triggered Function Apps_ (Notification Queue Processor) is 1. We can set the default batch-size of message consumption using configuration key **AzureFunctionsJobHost_extensions_queues_batchSize**. This setting will improve the notification message processing performance drastically. Please see the configuration highlighted in yellow in below image. 
+
+<img width="900" alt="Function App Setting" src="https://user-images.githubusercontent.com/75619211/130191490-4e5e100b-2ee2-4b55-ab2c-b413f2f207d8.png">
+
+<br><br/>
+**Message processing performance with respect to configuration value**
+--------------------------------------------------------------------------
+
+|Notification Provider| Configuration Value (_AzureFunctionsJobHost_extensions_queues_batchSize_) | Message/Min |
+| ----- | ----- | ----- |
+| Graph | Default (1) | 65+ | 
+| Graph | 8 | 160+ |
+| Graph | 16 | 350+ |
+| Graph | 32 | 800+ |
+| DirectSend | Default (1) | 65+ | 
+| DirectSend | 8 | 300+ |
+| DirectSend | 16 | 650+ |
+| DirectSend | 32 | 2000+ |
+
+
+# Performance Limitations
+ * Notification send may fail with Graph apis on higher loads with exception **_Application is over its MailboxConcurrency limit_**. This exception is because of [throttling limit](https://docs.microsoft.com/en-us/graph/throttling) from Graph Apis. It is advisable to keep the configuration value with provider type _Graph_ below **32**.
+ 
+ * More instances of _Notification Service_ may also cause _Application is over its MailboxConcurrency limit_ exception, as more instance will try creating more number of concurrent connections. 
+
+
 
  
