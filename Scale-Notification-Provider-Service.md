@@ -7,7 +7,7 @@
 * **Notification Queue Processor**: This service consumes the notification message from queue and gets those processed with _Notification Service_. This service can be scaled in/out without any issues. No duplicate message will be processed even if this service has multiple instance running. 
 
 
-# Improve notification processing
+# Performance Improvement 
   The default batch-size for message consumption from queue using _Queue Triggered Function Apps_ (Notification Queue Processor) is 1. We can set the default batch-size of message consumption using configuration key **AzureFunctionsJobHost_extensions_queues_batchSize**. This setting will improve the notification message processing performance drastically. Please see the configuration highlighted in yellow in below image. 
 
 <img width="900" alt="Function App Setting" src="https://user-images.githubusercontent.com/75619211/130191490-4e5e100b-2ee2-4b55-ab2c-b413f2f207d8.png">
